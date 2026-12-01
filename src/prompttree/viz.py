@@ -15,7 +15,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 
-from prompttree.ip import StepResult, candidate_scores
+from prompttree.result import StepResult, candidate_scores
 from prompttree.model import Assignment, Params, Scores, StepState, valid_free_slots
 from prompttree.template import Template
 

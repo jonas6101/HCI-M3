@@ -1,9 +1,11 @@
 """Build deliverables/UIOptimization/ (PLAN Phase 7).
 
-The notebook is self-contained: the code it needs is inlined from src/prompttree
-and the session, scores and parameters are inlined as JSON, so it runs with only
+The notebook shows the integer program (src/prompttree/ip.py) in full. Everything
+else it needs is copied next to it: the helper code (template, data model,
+metrics, baselines, simulation, plotting) into prompttree/ and the session,
+scores and parameters into session_data.json. The folder runs with only
 deliverables/UIOptimization/requirements.txt (gurobipy, numpy, pandas,
-matplotlib). It is executed with nbconvert so outputs and figures are stored.
+matplotlib). The notebook is executed with nbconvert so outputs and figures are stored.
 
 Usage:  .venv/bin/python scripts/build_submission.py [--no-execute]
 """
@@ -12,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
 from importlib.metadata import version
 from pathlib import Path
@@ -28,16 +31,25 @@ from prompttree.model import load_config, load_session, params_from_config  # no
 
 OUT = ROOT / "deliverables" / "UIOptimization"
 SRC = ROOT / "src" / "prompttree"
+# helper modules copied to deliverables/UIOptimization/prompttree/; ip.py is shown in the notebook
+HELPERS = ["__init__", "template", "model", "result", "metrics", "baselines", "simulate", "viz"]
+DATA_FILE = "session_data.json"
 
 
-def module_code(name: str) -> str:
-    """Source of a module without its prompttree imports (all code shares one namespace)."""
-    text = (SRC / f"{name}.py").read_text()
-    text = re.sub(r"^from prompttree\.[\w.]+ import .*\n", "", text, flags=re.M)
-    if "prompttree" in re.sub(r'""".*?"""', "", text, flags=re.S).replace("src/prompttree", ""):
-        raise ValueError(f"{name}.py still references prompttree after inlining")
-    text = re.sub(r"^import prompttree.*\n", "", text, flags=re.M)
-    return f"# ---- inlined from src/prompttree/{name}.py ----\n" + text.strip() + "\n"
+def copy_helpers() -> None:
+    """Copy the helper modules unchanged into OUT/prompttree/ (replacing an older copy)."""
+    dest = OUT / "prompttree"
+    shutil.rmtree(dest, ignore_errors=True)
+    dest.mkdir(parents=True)
+    for name in HELPERS:
+        shutil.copy2(SRC / f"{name}.py", dest / f"{name}.py")
+    if any(re.search(r"^(from|import) prompttree\.ip\b", (dest / f"{n}.py").read_text(), re.M) for n in HELPERS):
+        raise ValueError("a helper module imports prompttree.ip at top level, which is not shipped")
+
+
+def ip_code() -> str:
+    """Source of src/prompttree/ip.py, shown in full in the notebook."""
+    return "# ---- src/prompttree/ip.py ----\n" + (SRC / "ip.py").read_text().strip() + "\n"
 
 
 def score_source(cfg: dict) -> str:
@@ -46,7 +58,7 @@ def score_source(cfg: dict) -> str:
     return str(llm[0] if llm else ROOT / cfg["paths"]["scores"] / "oracle.json")
 
 
-def build() -> nbf.NotebookNode:
+def build() -> tuple[nbf.NotebookNode, dict]:
     cfg = load_config(str(ROOT / "config.yaml"))
     session = load_session(str(ROOT / cfg["paths"]["session"]))
     scores = load_scores(score_source(cfg))
@@ -65,28 +77,31 @@ def build() -> nbf.NotebookNode:
 
 Our prototype arranges the prompts a student sends to an LLM as a tree in the sidebar: broad
 questions on top, more specific follow-ups underneath. Every time a new prompt arrives, an integer
-program (Gurobi) decides where *all* prompts sit in a fixed sidebar template. This notebook is
-self-contained: the code is inlined from our repository (`src/prompttree`) and the session data and
-judge scores are inlined as JSON. Score source in this notebook: **{scores.source}**.""")
-    code("""import json, math, os, csv, io, textwrap, zlib
-from dataclasses import dataclass, field
-from typing import Any
+program (Gurobi) decides where *all* prompts sit in a fixed sidebar template. The session data and
+judge scores are in `{DATA_FILE}`. Section 3 shows the integer program in full; the helper code
+(slot template, data model, metrics, baselines, simulation, plotting) is imported from the folder
+`prompttree/` next to this notebook. Score source in this notebook: **{scores.source}**.""")
+    code("""import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
 import matplotlib.pyplot as plt
 import gurobipy as gp
-from gurobipy import GRB
+
+# helper code in prompttree/ next to this notebook (run the notebook from its own folder)
+import prompttree
+assert Path(prompttree.__file__).resolve().parent == Path("prompttree").resolve(), "run from the notebook's folder"
+from prompttree.model import Assignment, Params, Scores, Session
+from prompttree.metrics import expected_nav_time, final_summary, step_rows, wrong_parent
+from prompttree.simulate import flip_grid, logspace, run, run_grid, state_at
+from prompttree.viz import action_heatmap, compare_view, draw_tree, heatmap, plot_over_steps, step_view
+
 pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30)
 print("gurobipy", gp.gurobi.version(), "| numpy", np.__version__, "| pandas", pd.__version__,
       "| matplotlib", matplotlib.__version__)""")
-    md("### Inlined data: session (ideal tree, arrival order, revisits), judge scores, parameters")
-    code("DATA = json.loads(r'''" + json.dumps(data, ensure_ascii=False) + "''')")
-    md("### Inlined helper code (template, data model, metrics, baselines, simulation, plotting)\n"
-       "The integer program itself is in Section 3.")
-    for name in ["template", "model", "metrics", "baselines", "simulate", "viz"]:
-        code(module_code(name))
-    code("""session = Session.from_dict(DATA["session"])
+    md(f"### Data: session (ideal tree, arrival order, revisits), judge scores, parameters (`{DATA_FILE}`)")
+    code(f'DATA = json.loads(Path("{DATA_FILE}").read_text())\n' + """session = Session.from_dict(DATA["session"])
 scores = Scores.from_dict(DATA["scores"])
 params = Params(**DATA["params"])
 T = params.template()
@@ -164,10 +179,10 @@ Stability:
 `new_tree`; otherwise `branch` under the prompt in the parent slot.
 
 The gurobipy implementation (constraint IDs appear as Gurobi names, e.g. `C5[S1.2,p03]`):""")
-    code(module_code("ip"))
+    code(ip_code())
     md("**Size check.** With 52 slots the model has 52·|P| + 53 variables and 54·|P| + 234 constraints, "
        "so the pip license (2,000 / 2,000) holds up to 32 prompts. The session has 25:")
-    code("""ip_run = run("ip", session, scores, params, T, compare_greedy=True)
+    code("""ip_run = run("ip", session, scores, params, T, compare_greedy=True, solve=solve_step)
 size = pd.DataFrame([{"step": r["step"], "variables": r["n_vars"], "constraints": r["n_constrs"],
                       "runtime [s]": round(r["runtime"], 4), "MIP gap": r["gap"], "status": r["status"]} for r in ip_run])
 assert size.variables.max() <= 2000 and size.constraints.max() <= 2000
@@ -207,7 +222,8 @@ the same weights and scores, so the methods are comparable.
     code("""methods = ["chronological", "greedy", "ip"] + (["human"] if human_rows else [])
 if not human_rows:
     print("NOTE: the human-made design (human_incremental.csv) is not filled yet; 'human' is skipped.")
-runs = {m: (ip_run if m == "ip" else run(m, session, scores, params, T, human_rows=human_rows)) for m in methods}
+runs = {m: (ip_run if m == "ip" else run(m, session, scores, params, T, human_rows=human_rows, solve=solve_step))
+        for m in methods}
 steps = pd.DataFrame([row for m in methods for row in step_rows(runs[m], session, T)])
 summary = pd.DataFrame([final_summary(step_rows(runs[m], session, T)) for m in methods]).set_index("method")
 f_final = ip_run[-1]["f"]
@@ -250,7 +266,7 @@ plt.show()""")
 β (cost per second of navigation time), over a 5 × 5 log-spaced grid, re-run the full session with
 the IP for every pair and record the final tree.""")
     code("""mus, betas = logspace(*DATA["whatif"]["grid"]["mu"]), logspace(*DATA["whatif"]["grid"]["beta"])
-grid = pd.DataFrame(run_grid(session, scores, params, mus, betas, T))
+grid = pd.DataFrame(run_grid(session, scores, params, mus, betas, T, solve=solve_step))
 fig, axes = plt.subplots(2, 3, figsize=(15, 8))
 for ax, (col, fmt) in zip(axes.flat, [("parent accuracy", "{:.2f}"), ("nav time [s]", "{:.0f}"),
                                       ("moved prompts", "{:.0f}"), ("restructures", "{:.0f}"),
@@ -266,7 +282,7 @@ ax.set_title("Accuracy vs. moves over the grid (marker size grows with μ)", fon
     code("""grid[["mu", "beta", "parent accuracy", "nav time [s]", "moved prompts", "restructures", "fit (final)"]].round(3)""")
     md("**6b. Single-step flip.** The first restructure step (Section 4) re-solved alone over the same "
        "grid: which action does the IP choose, and what does the tree look like for each distinct choice?")
-    code("""flip = pd.DataFrame(flip_grid(st, scores, params, mus, betas))
+    code("""flip = pd.DataFrame(flip_grid(st, scores, params, mus, betas, solve=solve_step))
 fig, ax = plt.subplots(figsize=(6.5, 4.5))
 action_heatmap(flip, ax, title=f"Step {st.step} ({st.new}): chosen action and slot over μ × β"); plt.show()
 reps = flip.drop_duplicates(subset=["action", "slot"])
@@ -291,18 +307,20 @@ pd.DataFrame([{"slot": s, "parent slot": T.slots[s].parent, "prompt": p, "title"
     for kind, src in cells:
         nb.cells.append(nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src))
     nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-    return nb
+    return nb, data
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    nb = build()
+    nb, data = build()
+    copy_helpers()
+    (OUT / DATA_FILE).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     if "--no-execute" not in sys.argv:
         ExecutePreprocessor(timeout=1800, kernel_name="python3").preprocess(nb, {"metadata": {"path": str(OUT)}})
     nbf.write(nb, OUT / "ui_optimization.ipynb")
     reqs = [f"{pkg}=={version(pkg)}" for pkg in ("gurobipy", "numpy", "pandas", "matplotlib")]
     (OUT / "requirements.txt").write_text("\n".join(reqs) + "\n")
-    print("wrote", OUT / "ui_optimization.ipynb", "and", OUT / "requirements.txt")
+    print("wrote", OUT / "ui_optimization.ipynb", OUT / "requirements.txt", OUT / DATA_FILE, "and", OUT / "prompttree")
 
 
 if __name__ == "__main__":

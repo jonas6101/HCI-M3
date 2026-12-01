@@ -6,7 +6,7 @@ from __future__ import annotations
 import csv
 import io
 
-from prompttree.ip import StepResult
+from prompttree.result import StepResult
 from prompttree.model import Assignment, InvalidAssignment, StepState, validate
 
 

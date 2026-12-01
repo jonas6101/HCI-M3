@@ -4,7 +4,8 @@ import random
 
 import pytest
 
-from prompttree.ip import build_model, candidate_scores, solve_step
+from prompttree.ip import build_model, solve_step
+from prompttree.result import candidate_scores
 from prompttree.metrics import objective_parts
 from prompttree.model import Params, Scores, StepState, valid_free_slots
 from prompttree.template import build_template

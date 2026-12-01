@@ -101,7 +101,8 @@ NB["02_pipeline"] = [
            "and is the IP small and fast enough for the pip license at 25 prompts?"),
     ("code", SETUP),
     ("code", '''from prompttree.judge import OracleJudge, collect_scores, save_scores
-from prompttree.ip import build_model, solve_step, candidate_scores
+from prompttree.ip import build_model, solve_step
+from prompttree.result import candidate_scores
 from prompttree.simulate import run, state_at
 from prompttree.viz import step_view'''),
     ("md", "## 1. Oracle judge\n\nScores derived from the ideal tree (the group's own fit judgments), collected "
