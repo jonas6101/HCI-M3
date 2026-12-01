@@ -1,0 +1,16 @@
+# Development environment (pinned). The submission has its own, smaller list in
+# deliverables/UIOptimization/requirements.txt.
+gurobipy==14.0.0
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+PyYAML==6.0.4
+pydantic==2.14.4
+pytest==9.2.0
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+python-dotenv==1.2.4
+ipywidgets==8.1.9
+# LLM client library (Phase 6): added once the group has chosen the provider.
+-e .

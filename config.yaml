@@ -1,0 +1,50 @@
+# All parameters of the formulation (docs/PLAN.md Sections 4 and 6).
+# Justifications and sources: report/assumptions.md.
+
+seed: 42
+
+template:            # slot template: R root slots, b child slots per slot, depth D
+  R: 4
+  b: 3
+  D: 3
+
+user:                # user-behaviour constants for T(s)
+  t_c: 1.0           # click / expand time per level [s]
+  t_r: 0.5           # reading time per label [s]
+
+weights:             # objective weights
+  alpha: 1.0         # parent-child fit (reference unit)
+  beta: 0.1          # per second of expected navigation time
+  mu: 0.3            # per (recency-weighted) moved prompt
+  F: 0.2             # one-time cost of any restructure
+
+tau: 0.25            # minimum child-parent fit (judge score 2)
+recency: 5.0         # time constant of the move weight w[p] = 1 + exp(-(t - t_last[p]) / recency)
+
+judge:
+  noise: 0.0         # oracle judge noise (probability of a +-1 shift per score)
+
+gurobi:
+  time_limit: 10     # seconds per step
+  size_limited: true # assert <= 2,000 variables and <= 2,000 constraints (pip license)
+
+paths:
+  session: data/ideal_tree.yaml
+  human: data/human_incremental.csv
+  scores: data/scores
+  runs: outputs/runs
+  figures: outputs/figures
+  tables: outputs/tables
+  export: prototype_export
+
+whatif:
+  grid:              # 5a / 5b: log-spaced grid
+    mu: [0.05, 2.0, 5]
+    beta: [0.02, 1.0, 5]
+  noise:             # 5c
+    level: 0.2
+    seeds: [1, 2, 3, 4, 5]
+  flat_template:     # 5d
+    R: 6
+    b: 5
+    D: 2
