@@ -1,0 +1,5 @@
+,parent accuracy,parent accuracy,same-tree F1,same-tree F1,nav time [s],nav time [s],moved prompts,moved prompts,restructures,restructures
+,mean,std,mean,std,mean,std,mean,std,mean,std
+method,,,,,,,,,,
+greedy,0.72,0.02828427124746191,0.9176800224152423,0.02806832316951261,136.7,1.680773631397163,0.0,0.0,0.0,0.0
+ip,0.8720000000000001,0.09549869109050657,0.970227302588359,0.029847615360733448,137.5,2.3979157616563587,2.2,0.8366600265340756,2.2,0.8366600265340756

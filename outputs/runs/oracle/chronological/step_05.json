@@ -1,0 +1,49 @@
+{
+ "method": "chronological",
+ "score_source": "oracle",
+ "step": 5,
+ "new_prompt": "p05",
+ "action": "branch",
+ "parent": "p01",
+ "moves": [],
+ "assignment": {
+  "p01": "S1",
+  "p02": "S2",
+  "p03": "S3",
+  "p04": "S4",
+  "p05": "S1.1"
+ },
+ "parts": {
+  "fit": 1.75,
+  "nav": -1.2000000000000002,
+  "move": -0.0,
+  "restructure": -0.0,
+  "total": 0.5499999999999998
+ },
+ "n_vars": 0,
+ "n_constrs": 0,
+ "runtime": 0.0,
+ "gap": 0.0,
+ "status": "",
+ "titles": {
+  "p01": "Chain rule in backprop",
+  "p02": "Optimizers: SGD, momentum, Adam",
+  "p03": "Adam vs. SGD",
+  "p04": "Choosing the learning rate",
+  "p05": "Backpropagation"
+ },
+ "f": {
+  "p01": 1.0,
+  "p02": 1.0,
+  "p03": 1.0,
+  "p04": 1.0,
+  "p05": 1.0
+ },
+ "w": {
+  "p01": 1.4493289641172216,
+  "p02": 1.5488116360940265,
+  "p03": 1.6703200460356393,
+  "p04": 1.8187307530779817
+ },
+ "weighted_moves": 0
+}

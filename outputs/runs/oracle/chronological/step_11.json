@@ -1,0 +1,73 @@
+{
+ "method": "chronological",
+ "score_source": "oracle",
+ "step": 11,
+ "new_prompt": "p11",
+ "action": "branch",
+ "parent": "p03",
+ "moves": [],
+ "assignment": {
+  "p01": "S1",
+  "p02": "S2",
+  "p03": "S3",
+  "p04": "S4",
+  "p05": "S1.1",
+  "p06": "S1.2",
+  "p07": "S1.3",
+  "p08": "S2.1",
+  "p09": "S2.2",
+  "p10": "S2.3",
+  "p11": "S3.1"
+ },
+ "parts": {
+  "fit": 4.0,
+  "nav": -3.9000000000000004,
+  "move": -0.0,
+  "restructure": -0.0,
+  "total": 0.09999999999999964
+ },
+ "n_vars": 0,
+ "n_constrs": 0,
+ "runtime": 0.0,
+ "gap": 0.0,
+ "status": "",
+ "titles": {
+  "p01": "Chain rule in backprop",
+  "p02": "Optimizers: SGD, momentum, Adam",
+  "p03": "Adam vs. SGD",
+  "p04": "Choosing the learning rate",
+  "p05": "Backpropagation",
+  "p06": "Chain rule: 2-layer example",
+  "p07": "Vanishing gradients",
+  "p08": "Overfitting",
+  "p09": "Dropout",
+  "p10": "Loss becomes NaN",
+  "p11": "L2 regularization"
+ },
+ "f": {
+  "p01": 1.0,
+  "p02": 1.0,
+  "p03": 1.0,
+  "p04": 1.0,
+  "p05": 1.0,
+  "p06": 2.0,
+  "p07": 1.0,
+  "p08": 1.0,
+  "p09": 1.0,
+  "p10": 1.0,
+  "p11": 1.0
+ },
+ "w": {
+  "p01": 1.1353352832366128,
+  "p02": 1.1652988882215864,
+  "p03": 1.2018965179946555,
+  "p04": 1.2465969639416066,
+  "p05": 1.3011942119122022,
+  "p06": 1.6703200460356393,
+  "p07": 1.4493289641172216,
+  "p08": 1.5488116360940265,
+  "p09": 1.6703200460356393,
+  "p10": 1.8187307530779817
+ },
+ "weighted_moves": 0
+}

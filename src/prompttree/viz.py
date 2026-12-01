@@ -341,8 +341,8 @@ def heatmap(grid: Any, value: str, ax: Any = None, fmt: str = "{:.2f}", cmap: st
     piv = grid.pivot(index="mu", columns="beta", values=value).sort_index(ascending=False)
     ax = ax or plt.subplots(figsize=(4, 3.4))[1]
     im = ax.imshow(piv.values, cmap=cmap, aspect="auto")
-    ax.set_xticks(range(piv.shape[1]), [f"{v:g}" for v in piv.columns], fontsize=7)
-    ax.set_yticks(range(piv.shape[0]), [f"{v:g}" for v in piv.index], fontsize=7)
+    ax.set_xticks(range(piv.shape[1]), [f"{v:.2g}" for v in piv.columns], fontsize=7)
+    ax.set_yticks(range(piv.shape[0]), [f"{v:.2g}" for v in piv.index], fontsize=7)
     ax.set_xlabel("β (per second of navigation time)")
     ax.set_ylabel("μ (per moved prompt)")
     vals = piv.values.astype(float)
@@ -371,8 +371,8 @@ def action_heatmap(flip: Any, ax: Any = None, title: str | None = None) -> Any:
     for i in range(piv.shape[0]):
         for j in range(piv.shape[1]):
             ax.text(j, i, labels.values[i, j], ha="center", va="center", fontsize=6, color="white")
-    ax.set_xticks(range(piv.shape[1]), [f"{v:g}" for v in piv.columns], fontsize=7)
-    ax.set_yticks(range(piv.shape[0]), [f"{v:g}" for v in piv.index], fontsize=7)
+    ax.set_xticks(range(piv.shape[1]), [f"{v:.2g}" for v in piv.columns], fontsize=7)
+    ax.set_yticks(range(piv.shape[0]), [f"{v:.2g}" for v in piv.index], fontsize=7)
     ax.set_xlabel("β (per second of navigation time)")
     ax.set_ylabel("μ (per moved prompt)")
     ax.legend(handles=[Patch(color=ACTION_COLORS[a], label=a) for a in actions], fontsize=7,
@@ -380,3 +380,23 @@ def action_heatmap(flip: Any, ax: Any = None, title: str | None = None) -> Any:
     if title:
         ax.set_title(title, fontsize=9)
     return ax
+
+
+def table_figure(df: Any, title: str | None = None, col_width: float = 1.15,
+                 fmt: str = "{:.2f}") -> Any:
+    """Render a small DataFrame as a figure (for the blog / report)."""
+    cells = [[fmt.format(v) if isinstance(v, float) else str(v) for v in row] for row in df.values]
+    fig, ax = plt.subplots(figsize=(col_width * (len(df.columns) + 1), 0.32 * (len(df) + 2)))
+    ax.axis("off")
+    tab = ax.table(cellText=cells, colLabels=list(df.columns), rowLabels=list(df.index), loc="center",
+                   cellLoc="center")
+    tab.auto_set_font_size(False)
+    tab.set_fontsize(8)
+    tab.scale(1, 1.3)
+    for (r, c), cell in tab.get_celld().items():
+        cell.set_edgecolor("#DADCE0")
+        if r == 0 or c == -1:
+            cell.set_text_props(fontweight="bold")
+    if title:
+        ax.set_title(title, fontsize=10, loc="left")
+    return fig

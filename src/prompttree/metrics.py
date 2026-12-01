@@ -123,3 +123,17 @@ def final_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "unplaced": last["unplaced"],
             "max runtime [s]": max(r["runtime"] for r in rows),
             "max MIP gap": max((r["gap"] for r in rows), default=0.0)}
+
+
+def markdown_table(df: Any, digits: int = 3) -> str:
+    """DataFrame -> GitHub markdown table (without the optional tabulate dependency)."""
+    def fmt(v: Any) -> str:
+        if isinstance(v, float):
+            return "" if v != v else f"{v:.{digits}f}"
+        return str(v)
+
+    head = [str(df.index.name or "")] + [str(c) for c in df.columns]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for idx, row in df.iterrows():
+        lines.append("| " + " | ".join([str(idx)] + [fmt(v) for v in row]) + " |")
+    return "\n".join(lines) + "\n"

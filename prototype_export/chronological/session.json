@@ -1,0 +1,2263 @@
+{
+ "method": "chronological",
+ "score_source": "oracle",
+ "template": {
+  "R": 4,
+  "b": 3,
+  "D": 3
+ },
+ "prompts": {
+  "p01": {
+   "title": "Chain rule in backprop",
+   "text": "How does the chain rule apply in backprop?"
+  },
+  "p02": {
+   "title": "Optimizers: SGD, momentum, Adam",
+   "text": "How do the optimizers SGD, SGD with momentum and Adam differ?"
+  },
+  "p03": {
+   "title": "Adam vs. SGD",
+   "text": "Should I use Adam or plain SGD for the exercise network?"
+  },
+  "p04": {
+   "title": "Choosing the learning rate",
+   "text": "How do I choose a good learning rate?"
+  },
+  "p05": {
+   "title": "Backpropagation",
+   "text": "What is backpropagation and why do we need it to train a neural network?"
+  },
+  "p06": {
+   "title": "Chain rule: 2-layer example",
+   "text": "Can you walk through the chain rule for a 2-layer network with a sigmoid output and squared-error loss, step by step?"
+  },
+  "p07": {
+   "title": "Vanishing gradients",
+   "text": "Why do my gradients vanish in a deep network with sigmoid activations?"
+  },
+  "p08": {
+   "title": "Overfitting",
+   "text": "My training loss keeps falling but the validation accuracy gets worse. Is the network overfitting?"
+  },
+  "p09": {
+   "title": "Dropout",
+   "text": "How does dropout reduce overfitting?"
+  },
+  "p10": {
+   "title": "Loss becomes NaN",
+   "text": "Why does my loss become NaN when I increase the learning rate?"
+  },
+  "p11": {
+   "title": "L2 regularization",
+   "text": "How does L2 regularization (weight decay) work?"
+  },
+  "p12": {
+   "title": "Early-stopping patience",
+   "text": "How many epochs of patience should early stopping wait?"
+  },
+  "p13": {
+   "title": "Gradient checking",
+   "text": "How do I check my backprop implementation with gradient checking?"
+  },
+  "p14": {
+   "title": "Adam's beta1 and beta2",
+   "text": "What do beta1 and beta2 in Adam control, and should I change the defaults?"
+  },
+  "p15": {
+   "title": "Batch size and learning rate",
+   "text": "If I double the batch size, should I also change the learning rate?"
+  },
+  "p16": {
+   "title": "ReLU vs. vanishing gradients",
+   "text": "Does switching to ReLU fix vanishing gradients, and what is a dead ReLU?"
+  },
+  "p17": {
+   "title": "Early stopping",
+   "text": "How do I implement early stopping with a validation set?"
+  },
+  "p18": {
+   "title": "Epsilon for gradient check",
+   "text": "Which epsilon should I use for the numerical gradient, and what relative error is acceptable?"
+  },
+  "p19": {
+   "title": "Dropout at test time",
+   "text": "Why is dropout switched off at test time, and how are the activations rescaled?"
+  },
+  "p20": {
+   "title": "Learning-rate schedules",
+   "text": "Should I use a learning-rate schedule such as step decay or cosine annealing?"
+  },
+  "p21": {
+   "title": "Mini-batch size",
+   "text": "How does the mini-batch size affect training speed and the final accuracy?"
+  },
+  "p22": {
+   "title": "Xavier / He initialization",
+   "text": "How do Xavier and He initialization keep the gradients from vanishing or exploding?"
+  },
+  "p23": {
+   "title": "Weight decay with Adam",
+   "text": "Is weight decay the same as L2 regularization when I use Adam?"
+  },
+  "p24": {
+   "title": "Validation split size",
+   "text": "How large should the validation split be?"
+  },
+  "p25": {
+   "title": "Choosing lambda",
+   "text": "How do I choose the regularization strength lambda?"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "new_prompt": "p01",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "new_prompt": "p02",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "new_prompt": "p03",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "new_prompt": "p04",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "new_prompt": "p05",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "new_prompt": "p06",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "new_prompt": "p07",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "new_prompt": "p08",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "new_prompt": "p09",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "new_prompt": "p10",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "new_prompt": "p11",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "new_prompt": "p12",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "new_prompt": "p13",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "new_prompt": "p14",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "new_prompt": "p15",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "new_prompt": "p16",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "new_prompt": "p17",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "new_prompt": "p18",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "new_prompt": "p19",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "new_prompt": "p20",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    }
+   ]
+  },
+  {
+   "step": 21,
+   "new_prompt": "p21",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    },
+    {
+     "slot": "S1.2.2",
+     "parent_slot": "S1.2",
+     "prompt_id": "p21",
+     "title": "Mini-batch size"
+    }
+   ]
+  },
+  {
+   "step": 22,
+   "new_prompt": "p22",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    },
+    {
+     "slot": "S1.2.2",
+     "parent_slot": "S1.2",
+     "prompt_id": "p21",
+     "title": "Mini-batch size"
+    },
+    {
+     "slot": "S1.2.3",
+     "parent_slot": "S1.2",
+     "prompt_id": "p22",
+     "title": "Xavier / He initialization"
+    }
+   ]
+  },
+  {
+   "step": 23,
+   "new_prompt": "p23",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    },
+    {
+     "slot": "S1.2.2",
+     "parent_slot": "S1.2",
+     "prompt_id": "p21",
+     "title": "Mini-batch size"
+    },
+    {
+     "slot": "S1.2.3",
+     "parent_slot": "S1.2",
+     "prompt_id": "p22",
+     "title": "Xavier / He initialization"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "prompt_id": "p23",
+     "title": "Weight decay with Adam"
+    }
+   ]
+  },
+  {
+   "step": 24,
+   "new_prompt": "p24",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    },
+    {
+     "slot": "S1.2.2",
+     "parent_slot": "S1.2",
+     "prompt_id": "p21",
+     "title": "Mini-batch size"
+    },
+    {
+     "slot": "S1.2.3",
+     "parent_slot": "S1.2",
+     "prompt_id": "p22",
+     "title": "Xavier / He initialization"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "prompt_id": "p23",
+     "title": "Weight decay with Adam"
+    },
+    {
+     "slot": "S1.3.2",
+     "parent_slot": "S1.3",
+     "prompt_id": "p24",
+     "title": "Validation split size"
+    }
+   ]
+  },
+  {
+   "step": 25,
+   "new_prompt": "p25",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "prompt_id": "p01",
+     "title": "Chain rule in backprop"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "prompt_id": "p02",
+     "title": "Optimizers: SGD, momentum, Adam"
+    },
+    {
+     "slot": "S3",
+     "parent_slot": null,
+     "prompt_id": "p03",
+     "title": "Adam vs. SGD"
+    },
+    {
+     "slot": "S4",
+     "parent_slot": null,
+     "prompt_id": "p04",
+     "title": "Choosing the learning rate"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "prompt_id": "p05",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "prompt_id": "p06",
+     "title": "Chain rule: 2-layer example"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "prompt_id": "p07",
+     "title": "Vanishing gradients"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "prompt_id": "p08",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.2",
+     "parent_slot": "S2",
+     "prompt_id": "p09",
+     "title": "Dropout"
+    },
+    {
+     "slot": "S2.3",
+     "parent_slot": "S2",
+     "prompt_id": "p10",
+     "title": "Loss becomes NaN"
+    },
+    {
+     "slot": "S3.1",
+     "parent_slot": "S3",
+     "prompt_id": "p11",
+     "title": "L2 regularization"
+    },
+    {
+     "slot": "S3.2",
+     "parent_slot": "S3",
+     "prompt_id": "p12",
+     "title": "Early-stopping patience"
+    },
+    {
+     "slot": "S3.3",
+     "parent_slot": "S3",
+     "prompt_id": "p13",
+     "title": "Gradient checking"
+    },
+    {
+     "slot": "S4.1",
+     "parent_slot": "S4",
+     "prompt_id": "p14",
+     "title": "Adam's beta1 and beta2"
+    },
+    {
+     "slot": "S4.2",
+     "parent_slot": "S4",
+     "prompt_id": "p15",
+     "title": "Batch size and learning rate"
+    },
+    {
+     "slot": "S4.3",
+     "parent_slot": "S4",
+     "prompt_id": "p16",
+     "title": "ReLU vs. vanishing gradients"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "prompt_id": "p17",
+     "title": "Early stopping"
+    },
+    {
+     "slot": "S1.1.2",
+     "parent_slot": "S1.1",
+     "prompt_id": "p18",
+     "title": "Epsilon for gradient check"
+    },
+    {
+     "slot": "S1.1.3",
+     "parent_slot": "S1.1",
+     "prompt_id": "p19",
+     "title": "Dropout at test time"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "prompt_id": "p20",
+     "title": "Learning-rate schedules"
+    },
+    {
+     "slot": "S1.2.2",
+     "parent_slot": "S1.2",
+     "prompt_id": "p21",
+     "title": "Mini-batch size"
+    },
+    {
+     "slot": "S1.2.3",
+     "parent_slot": "S1.2",
+     "prompt_id": "p22",
+     "title": "Xavier / He initialization"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "prompt_id": "p23",
+     "title": "Weight decay with Adam"
+    },
+    {
+     "slot": "S1.3.2",
+     "parent_slot": "S1.3",
+     "prompt_id": "p24",
+     "title": "Validation split size"
+    },
+    {
+     "slot": "S1.3.3",
+     "parent_slot": "S1.3",
+     "prompt_id": "p25",
+     "title": "Choosing lambda"
+    }
+   ]
+  }
+ ]
+}

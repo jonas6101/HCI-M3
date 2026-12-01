@@ -11,7 +11,7 @@ import numpy as np
 
 from prompttree.baselines import chronological_step, human_step
 from prompttree.ip import StepResult, solve_step
-from prompttree.metrics import objective_parts
+from prompttree.metrics import final_summary, objective_parts, step_rows
 from prompttree.model import Params, Scores, Session, StepState, make_state, validate
 from prompttree.template import Template
 
@@ -93,8 +93,6 @@ def logspace(lo: float, hi: float, k: int) -> list[float]:
 def run_grid(session: Session, scores: Scores, params: Params, mus: list[float],
              betas: list[float], template: Template | None = None) -> list[dict[str, Any]]:
     """5a: full ``ip`` session for every (mu, beta); final metrics per cell."""
-    from prompttree.metrics import final_summary, step_rows
-
     template = template or params.template()
     out = []
     for mu in mus:

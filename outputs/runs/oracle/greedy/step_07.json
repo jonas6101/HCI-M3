@@ -1,0 +1,57 @@
+{
+ "method": "greedy",
+ "score_source": "oracle",
+ "step": 7,
+ "new_prompt": "p07",
+ "action": "branch",
+ "parent": "p05",
+ "moves": [],
+ "assignment": {
+  "p01": "S1",
+  "p02": "S2",
+  "p03": "S2.1",
+  "p04": "S2.2",
+  "p05": "S3",
+  "p06": "S1.1",
+  "p07": "S3.1"
+ },
+ "parts": {
+  "fit": 6.25,
+  "nav": -2.0500000000000003,
+  "move": -0.0,
+  "restructure": -0.0,
+  "total": 4.199999999999999
+ },
+ "n_vars": 417,
+ "n_constrs": 618,
+ "runtime": 0.002173185348510742,
+ "gap": 0.0,
+ "status": "optimal",
+ "titles": {
+  "p01": "Chain rule in backprop",
+  "p02": "Optimizers: SGD, momentum, Adam",
+  "p03": "Adam vs. SGD",
+  "p04": "Choosing the learning rate",
+  "p05": "Backpropagation",
+  "p06": "Chain rule: 2-layer example",
+  "p07": "Vanishing gradients"
+ },
+ "f": {
+  "p01": 1.0,
+  "p02": 1.0,
+  "p03": 1.0,
+  "p04": 1.0,
+  "p05": 1.0,
+  "p06": 1.0,
+  "p07": 1.0
+ },
+ "w": {
+  "p01": 1.3011942119122022,
+  "p02": 1.3678794411714423,
+  "p03": 1.4493289641172216,
+  "p04": 1.5488116360940265,
+  "p05": 1.6703200460356393,
+  "p06": 1.8187307530779817
+ },
+ "weighted_moves": 0
+}
