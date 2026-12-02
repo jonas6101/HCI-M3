@@ -148,15 +148,30 @@ position $k(s)$.
 
 **Parameters.** $a_{pq} \in [0,1]$: fit of prompt $q$ as a child of prompt $p$ ($a_{pp}=0$);
 $r_q \in [0,1]$: fit of $q$ as the root of a tree (judge, rescaled $(\text{score}-1)/4$);
-$f_p = 1 + $ revisits of $p$; $w_p = 1 + e^{-(t - t^{last}_p)/5}$; $s^0_p$: slot of old prompt $p$
-after the previous step; $T_s = \sum_{s' \in \mathrm{path}(s)} (t_c + t_r\,k(s'))$;
-weights $\alpha, \beta, \mu, F$; minimum fit $\tau$.
+$f_p = 1 + (\text{revisits of } p)$ (as access probabilities $\pi_p = f_p / \sum_q f_q$); $w_p = f_p$: move
+weight (exposure); $s^0_p$: slot of old prompt $p$ after the previous step; weights $\alpha, \beta, \mu, F$;
+minimum fit $\tau$.
+
+**Navigation time** (Section 2). At every level the user reads the labels down to position $k$, decides
+once (one Model Human Processor cycle $\tau_C$) and points at row $k$ with Fitts' law ($D/W = k$, as in
+the course's menu example $t_k = a + b\log_2(2D_k/W_k + 1)$):
+$$L(k) = \tau_C + a + t_r\,k + b\,\log_2(2k+1), \qquad T_s = \sum_{s' \in \mathrm{path}(s)} L(k(s')).$$
+
+**Move distance** (the keyboard "familiarity" objective): $d(s, s^0) = 0$ for the same slot,
+$|k(s) - k(s^0)|/n$ inside the same list of length $n$ ($R$ for roots, $b$ otherwise), and $1$ under
+another parent.
 
 **Decision variables.** $x_{ps} \in \{0,1\}$: prompt $p$ sits in slot $s$; $g_s \in [0,1]$: fit of the
 edge from $\mathrm{parent}(s)$ into $s$ (linearizes the pairwise fit); $z \in \{0,1\}$: any old prompt moved.
 
 **Objective (maximize).**
-$$\alpha \sum_{s} g_s \;-\; \beta \sum_{p} f_p \sum_{s} T_s\, x_{ps} \;-\; \mu \sum_{p \in P_{old}} w_p\,(1 - x_{p s^0_p}) \;-\; F z$$
+$$\alpha \sum_{s} g_s \;-\; \beta \sum_{p} f_p \sum_{s} T_s\, x_{ps} \;-\; \mu \sum_{p \in P_{old}} w_p \sum_{s} d(s, s^0_p)\, x_{ps} \;-\; F z$$
+
+(1) parent–child fit, the course's QAP "similar items close together" restricted to parent–child pairs;
+(2) expected navigation time, the course's $T = \sum_i p_i t_i$ scaled by the number of visits;
+(3) familiarity, the keyboard objective $\sum_i p_i\, d_{k\mathcal{A}(i)}\, x_{ik}$: prompts the user knows
+well stay close to where they were; (4) a one-time cost of any restructure. All terms are linear in $x$:
+$T_s$ and $d$ are constants per slot.
 
 **Constraints.** Valid tree:
 - C1 $\sum_s x_{ps} = 1 \;\; \forall p$ (every prompt in exactly one slot)
@@ -251,7 +266,7 @@ ipd[ipd.differs_from_greedy].round(3)""")
     code("""fig, axes = plt.subplots(2, 2, figsize=(12, 7))
 plot_over_steps(steps, "obj_total", axes[0, 0], "objective of the step")
 plot_over_steps(steps, "nav_time", axes[0, 1], "expected navigation time Σ f·T [s]")
-plot_over_steps(steps, "cum_weighted_moves", axes[1, 0], "cumulative weighted moves Σ w")
+plot_over_steps(steps, "cum_weighted_moves", axes[1, 0], "cumulative weighted moves Σ w·d")
 plot_over_steps(steps, "parent_acc", axes[1, 1], "parent accuracy vs. ideal tree")
 fig.tight_layout(); plt.show()""")
     code("""trees = {"ideal": ideal.slot_of, **{m: runs[m][-1]["assignment"] for m in ["ip", "human", "greedy", "chronological"] if m in runs}}

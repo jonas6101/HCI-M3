@@ -26,7 +26,7 @@ def objective_parts(slot_of: dict[str, str], state: StepState, scores: Scores,
     moved = [p for p, s in state.old.items() if p in slot_of and slot_of[p] != s]
     parts = {"fit": params.alpha * fit,
              "nav": -params.beta * nav,
-             "move": -params.mu * sum(state.w[p] for p in moved),
+             "move": -params.mu * sum(state.w[p] * T.dist(slot_of[p], state.old[p]) for p in moved),
              "restructure": -params.F * (1.0 if moved else 0.0)}
     parts["total"] = sum(parts.values())
     return parts

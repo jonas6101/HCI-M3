@@ -1,4 +1,4 @@
-# All parameters of the formulation (docs/PLAN.md Sections 4 and 6).
+# All parameters of the formulation (docs/PLAN.md Sections 4 and 6; v2: report/formulation_v2_draft.md).
 # Justifications and sources: report/assumptions.md.
 
 seed: 42
@@ -8,18 +8,20 @@ template:            # slot template: R root slots, b child slots per slot, dept
   b: 3
   D: 3
 
-user:                # user-behaviour constants for T(s)
-  t_c: 1.0           # click / expand time per level [s]
-  t_r: 0.5           # reading time per label [s]
+user:                # user-behaviour constants for T(s): L(k) = tau_C + fitts_a + t_r*k + fitts_b*log2(2k+1)
+  t_r: 0.25          # reading time per label [s]: 2.9 words at 680 words/min (lecture W9-1)
+  tau_C: 0.07        # one cognitive-processor cycle per level [s] (Model Human Processor, W9)
+  fitts_a: 0.0       # Fitts' law intercept [s] (simplification; check MacKenzie et al. 1991)
+  fitts_b: 0.22      # Fitts' law slope [s/bit] = 1 / IP, mouse pointing IP 4.5 bits/s (W9-2)
 
 weights:             # objective weights
   alpha: 1.0         # parent-child fit (reference unit)
-  beta: 0.1          # per second of expected navigation time
-  mu: 0.3            # per (recency-weighted) moved prompt
+  beta: 0.25         # per second of expected navigation time (one level at k = 2 ~ one judge step)
+  mu: 0.3            # per unit of exposure-weighted move distance w[p] * d(s, s0[p])
   F: 0.2             # one-time cost of any restructure
 
 tau: 0.25            # minimum child-parent fit (judge score 2)
-recency: 5.0         # time constant of the move weight w[p] = 1 + exp(-(t - t_last[p]) / recency)
+                     # move weight w[p] = f[p] = 1 + revisits of p (exposure), no parameter
 
 judge:
   noise: 0.0         # oracle judge noise (probability of a +-1 shift per score)

@@ -38,9 +38,10 @@ NB["01_data"] = [
            "do its prompts arrive?"),
     ("code", SETUP),
     ("md", "## 1. Slot template and navigation time T(s)\n\n"
-           "T(s) = Σ over the path of (t_c + t_r · k): the user scans each level down to position k and "
-           "clicks to open it."),
-    ("code", '''print(f"R={T.R}, b={T.b}, D={T.D}: {len(T.slots)} slots; t_c={T.t_c} s, t_r={T.t_r} s")
+           "T(s) = Σ over the path of L(k), L(k) = t_c + t_r · k + b · log2(2k + 1): at every level the user "
+           "reads the labels down to position k, decides once (t_c = τ_C + Fitts' a) and points at row k "
+           "(Fitts' law, D/W = k). See report/formulation_v2_draft.md."),
+    ("code", '''print(f"R={T.R}, b={T.b}, D={T.D}: {len(T.slots)} slots; t_c={T.t_c} s, t_r={T.t_r} s, Fitts b={T.fitts_b} s/bit")
 slots = pd.DataFrame([{"slot": s, "parent": sl.parent, "k": sl.k, "prev": sl.prev, "depth": sl.depth,
                        "path": " > ".join(sl.path), "T(s) [s]": sl.T} for s, sl in T.slots.items()])
 slots.to_csv(TAB / "template_slots.csv", index=False)
@@ -237,7 +238,7 @@ diff'''),
     ("code", '''fig, axes = plt.subplots(2, 2, figsize=(12, 7))
 viz.plot_over_steps(steps, "obj_total", axes[0, 0], "objective of the step")
 viz.plot_over_steps(steps, "nav_time", axes[0, 1], "expected navigation time Σ f·T [s]")
-viz.plot_over_steps(steps, "cum_weighted_moves", axes[1, 0], "cumulative weighted moves Σ w")
+viz.plot_over_steps(steps, "cum_weighted_moves", axes[1, 0], "cumulative weighted moves Σ w·d")
 viz.plot_over_steps(steps, "parent_acc", axes[1, 1], "parent accuracy vs. ideal")
 fig.tight_layout()
 fig.savefig(FIG / "over_steps.png", dpi=150, bbox_inches="tight")'''),

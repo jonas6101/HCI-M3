@@ -3,7 +3,6 @@ parameters and the per-step state the IP is built from."""
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -273,9 +272,9 @@ class Params:
     mu: float = 0.3
     F: float = 0.2
     tau: float = 0.25
-    t_c: float = 1.0
+    t_c: float = 1.0  # constant time per level: tau_C + Fitts' intercept a
     t_r: float = 0.5
-    recency: float = 5.0
+    fitts_b: float = 0.0
     time_limit: float = 10.0
     size_limited: bool = True
     R: int = 4
@@ -284,7 +283,7 @@ class Params:
     seed: int = 42
 
     def template(self) -> Template:
-        return build_template(self.R, self.b, self.D, self.t_c, self.t_r)
+        return build_template(self.R, self.b, self.D, self.t_c, self.t_r, self.fitts_b)
 
     def replace(self, **kw: Any) -> "Params":
         d = dict(self.__dict__)
@@ -295,8 +294,9 @@ class Params:
 def params_from_config(cfg: dict[str, Any]) -> Params:
     return Params(
         alpha=cfg["weights"]["alpha"], beta=cfg["weights"]["beta"], mu=cfg["weights"]["mu"],
-        F=cfg["weights"]["F"], tau=cfg["tau"], t_c=cfg["user"]["t_c"], t_r=cfg["user"]["t_r"],
-        recency=cfg["recency"], time_limit=cfg["gurobi"]["time_limit"],
+        F=cfg["weights"]["F"], tau=cfg["tau"],
+        t_c=cfg["user"]["tau_C"] + cfg["user"]["fitts_a"], t_r=cfg["user"]["t_r"],
+        fitts_b=cfg["user"]["fitts_b"], time_limit=cfg["gurobi"]["time_limit"],
         size_limited=cfg["gurobi"]["size_limited"], R=cfg["template"]["R"],
         b=cfg["template"]["b"], D=cfg["template"]["D"], seed=cfg["seed"])
 
@@ -311,7 +311,7 @@ def load_config(path: str = "config.yaml") -> dict[str, Any]:
 @dataclass
 class StepState:
     """Everything the IP needs at one step: the new prompt n, the old slots s0,
-    revisit weights f and move weights w."""
+    revisit weights f and move weights w (exposure: w = f)."""
 
     step: int
     new: str
@@ -327,20 +327,20 @@ class StepState:
 
 
 def make_state(step: int, new: str, old: dict[str, str], created: dict[str, int],
-               revisit_log: list[tuple[int, str]], template: Template, recency: float,
+               revisit_log: list[tuple[int, str]], template: Template,
                titles: dict[str, str] | None = None) -> StepState:
     """Build the state for ``step``.
 
-    f[p] = 1 + number of revisits of p so far; w[p] = 1 + exp(-(t - t_last[p]) / recency)
-    with t_last the step p was created or last revisited. Revisits listed for step t
-    happen just before prompt t arrives, so they already count at step t.
+    f[p] = 1 + number of revisits of p so far. The move weight is the exposure,
+    w[p] = f[p]: the place of a prompt is learned by opening it (long-term memory),
+    while working memory of where it sat fades within seconds. Revisits listed for
+    step t happen just before prompt t arrives, so they already count at step t.
+    ``created`` (step each prompt arrived) is kept for the callers' records.
     """
     counts: dict[str, int] = {}
-    t_last = dict(created)
     for t, p in revisit_log:
         if t <= step:
             counts[p] = counts.get(p, 0) + 1
-            t_last[p] = max(t_last.get(p, t), t)
     f = {p: 1.0 + counts.get(p, 0) for p in list(old) + [new]}
-    w = {p: 1.0 + math.exp(-(step - t_last[p]) / recency) for p in old}
+    w = {p: f[p] for p in old}
     return StepState(step, new, dict(old), f, w, template, dict(titles or {}))

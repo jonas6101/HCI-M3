@@ -58,3 +58,32 @@ def test_missing_prompt_fails(T):
 def test_valid_free_slots(T):
     free = valid_free_slots({"p1": "S1", "p2": "S1.1"}, T)
     assert free == ["S2", "S1.2", "S1.1.1"]
+
+
+# ---- formulation v2: read + decide + Fitts per level, move distance ----------
+V2 = dict(t_c=0.07, t_r=0.25, fitts_b=0.22)  # config.yaml: tau_C + fitts_a, t_r, fitts_b
+
+
+@pytest.mark.parametrize("k,value", [(1, 0.07 + 0.25 + 0.22 * 1.5849625),
+                                     (2, 0.07 + 0.50 + 0.22 * 2.3219281),
+                                     (4, 0.07 + 1.00 + 0.22 * 3.1699250)])
+def test_v2_level_time(k, value):
+    from prompttree.template import level_time
+    assert level_time(k, **V2) == pytest.approx(value)
+
+
+def test_v2_T_is_sum_of_levels():
+    from prompttree.template import level_time
+    T2 = build_template(4, 3, 3, **V2)
+    L = lambda k: level_time(k, **V2)  # noqa: E731
+    assert T2.T("S1") == pytest.approx(L(1))
+    assert T2.T("S1.3") == pytest.approx(L(1) + L(3))
+    assert T2.T("S4.3.3") == pytest.approx(L(4) + 2 * L(3))
+
+
+def test_move_distance(T):
+    assert T.dist("S1.2", "S1.2") == 0
+    assert T.dist("S1.3", "S1.1") == pytest.approx(2 / 3)  # same list of b = 3
+    assert T.dist("S2", "S1") == pytest.approx(1 / 4)      # root list of R = 4
+    assert T.dist("S1.1", "S1") == 1                      # other parent
+    assert T.dist("S2.1", "S1.1") == 1                    # same position, other parent

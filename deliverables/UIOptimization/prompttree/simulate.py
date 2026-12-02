@@ -43,7 +43,7 @@ def state_at(records: list[dict[str, Any]], step: int, session: Session, templat
     created = {p: i + 1 for i, p in enumerate(session.arrival[: step - 1])}
     titles = {p: scores.titles.get(p, p) for p in session.arrival[:step]}
     return make_state(step, session.arrival[step - 1], slot_of, created, session.revisits,
-                      template, params.recency, titles)
+                      template, titles)
 
 
 def step_once(method: str, state: StepState, scores: Scores, params: Params,
@@ -78,7 +78,7 @@ def run(method: str, session: Session, scores: Scores, params: Params,
     records: list[dict[str, Any]] = []
     for t, n in enumerate(session.arrival, start=1):
         titles = {p: scores.titles.get(p, p) for p in session.arrival[:t]}
-        state = make_state(t, n, slot_of, created, session.revisits, template, params.recency, titles)
+        state = make_state(t, n, slot_of, created, session.revisits, template, titles)
         res = step_once(method, state, scores, params, human_rows, solve)
         placed = list(slot_of) + ([n] if res.action != "full" else [])
         validate(res.assignment, template, placed)
@@ -88,7 +88,7 @@ def run(method: str, session: Session, scores: Scores, params: Params,
                                  f"from recomputed {parts['total']:.6f}")
         rec = {"method": method, "score_source": scores.source, **res.to_dict(), "parts": parts,
                "titles": titles, "f": state.f, "w": state.w,
-               "weighted_moves": sum(state.w[p] for p, _, _ in res.moves)}
+               "weighted_moves": sum(state.w[p] * template.dist(new, old) for p, old, new in res.moves)}
         if compare_greedy:
             gr = _solver(solve)(state, scores, params, allow_moves=False)
             rec["greedy_total"] = (objective_parts(gr.assignment.slot_of, state, scores, params)["total"]

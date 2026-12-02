@@ -3,7 +3,8 @@
 Sets and parameters
     P      prompts so far (P_old plus the new prompt n);  S  slots of the template
     a[p,q] fit of prompt q as a child of prompt p in [0, 1];  r[q] fit of q as a root
-    f[p]   revisit weight;  w[p] move weight;  s0[p] slot of old prompt p
+    f[p]   revisit weight;  w[p] move weight (= f[p]);  s0[p] slot of old prompt p
+    T(s)   navigation time;  d(s, s0) move distance in [0, 1]
     alpha, beta, mu, F  objective weights;  tau  minimum child-parent fit
 Decision variables
     x[p,s] binary   prompt p sits in slot s
@@ -67,7 +68,7 @@ def build_model(state: StepState, scores: Scores, params: Params, allow_moves: b
     # Objective
     fit = alpha * g.sum()
     nav = beta * gp.quicksum(f[p] * nav_time(p, s, state) * x[p, s] for p in P for s in S)
-    move = mu * gp.quicksum(w[p] * (1 - x[p, s0[p]]) for p in P_old)
+    move = mu * gp.quicksum(w[p] * T.dist(s, s0[p]) * x[p, s] for p in P_old for s in S)  # familiarity
     m.setObjective(fit - nav - move - F * z, GRB.MAXIMIZE)
 
     # MIP start: old prompts where they were (the new prompt is completed by Gurobi)
@@ -114,7 +115,7 @@ def solve_step(state: StepState, scores: Scores, params: Params, allow_moves: bo
     parts = {
         "fit": params.alpha * sum(g[s].X for s in T.ids),
         "nav": -params.beta * sum(state.f[p] * nav_time(p, slot_of[p], state) for p in state.prompts),
-        "move": -params.mu * sum(state.w[p] for p, _, _ in moves),
+        "move": -params.mu * sum(state.w[p] * T.dist(new, old) for p, old, new in moves),
         "restructure": -params.F * round(z.X),
     }
     parts["total"] = sum(parts.values())

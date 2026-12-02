@@ -132,6 +132,11 @@ prompt-tree-ip/
 
 ## 4. The formulation (implement exactly this)
 
+**Formulation v2, adopted 2 Dec 2026** (full derivation, explanations and sources:
+`report/formulation_v2_draft.md`). Changed against v1: the per-level navigation
+time (4.1), the move weight `w` and the distance-weighted move term (4.2, 4.4), and
+`beta`. Decision variables and constraints are unchanged.
+
 Ask the user before changing anything in this section. Constraint IDs must appear as code comments and as Gurobi constraint names, e.g. `C5[S1.2,p03]`.
 
 ### 4.1 Slot template
@@ -139,10 +144,19 @@ Ask the user before changing anything in this section. Constraint IDs must appea
 `build_template(R, b, D)` returns slots with `id` (e.g. `S1.2`), `parent` (None for root slots), `k` (1-based position among siblings), `prev` (previous sibling or None), `depth`, `path` (slots from depth 1 down to the slot) and
 
 ```
-T(s) = sum over s' in path(s) of (t_c + t_r * k(s'))
+L(k) = t_c + t_r * k + fitts_b * log2(2k + 1)      t_c = tau_C + fitts_a
+T(s) = sum over s' in path(s) of L(k(s'))
 ```
 
-The user scans each level down to position k, then clicks to open it. Check values for `t_c = 1.0, t_r = 0.5`: T(S1) = 1.5, T(S2) = 2.0, T(S1.1) = 3.0, T(S1.2) = 3.5, T(S1.1.1) = 4.5.
+At every level the user reads the labels down to position k, decides once (one
+Model Human Processor cycle) and points at row k (Fitts' law with D/W = k). Values
+(config): `t_r = 0.25`, `tau_C = 0.07`, `fitts_a = 0`, `fitts_b = 0.22`, giving
+T(S1) = 0.67, T(S2) = 1.08, T(S1.1) = 1.34, T(S1.1.1) = 2.01. With `fitts_b = 0`,
+`t_c = 1.0`, `t_r = 0.5` this is v1 (check values T(S1) = 1.5, T(S1.1) = 3.0,
+T(S1.1.1) = 4.5, used in the tests).
+
+Move distance `d(s, s0)`: 0 for the same slot, `abs(k(s) - k(s0)) / n` inside the
+same list (n = R for roots, b otherwise), 1 under another parent.
 
 Implement navigation time behind one function, `nav_time(p, s, state)`, that returns `T(s)` for now. The group plans a better navigation model later; it should only need to replace this function, not the IP code.
 
@@ -155,11 +169,12 @@ Implement navigation time behind one function, `nav_time(p, s, state)`, that ret
 | `a[p, q]` in [0, 1] | Fit of prompt q as a child of prompt p; `a[p, p] = 0` | Judge, rescaled `(fit - 1) / 4` |
 | `r[q]` in [0, 1] | Fit of q as the root of a tree | Judge |
 | `f[p]` | Revisit weight: `1 + number of revisits of p so far` | Scripted revisits |
-| `w[p]` | Move weight: `1 + exp(-(t - t_last[p]) / 5)`; `t_last` = step p was created or last revisited | Assumption |
+| `w[p]` | Move weight: `w[p] = f[p]` (exposure) | Lecture W9-1 (LTM vs. STM decay) |
+| `d(s, s0)` | Move distance in [0, 1] (4.1) | Lecture W8-2 (keyboard familiarity) |
 | `s0[p]` | Slot of old prompt p after the previous step | Current tree |
 | `alpha, beta, mu, F` | Weights: fit, navigation time per second, moved prompt, any restructure | Section 6 |
 | `tau` | Minimum child-parent fit | Section 6 |
-| `t_c, t_r` | Click time, reading time per label | Course notebook or Section 6 |
+| `t_c, t_r, fitts_b` | Constant time per level (tau_C + Fitts' a), reading time per label, Fitts' slope | Lecture W8-1, W9 (formulation_v2_draft.md) |
 
 ### 4.3 Decision variables
 
@@ -174,11 +189,11 @@ Implement navigation time behind one function, `nav_time(p, s, state)`, that ret
 ```
   alpha * sum_s g[s]                                  # parent-child fit
 - beta  * sum_p f[p] * sum_s T(s) * x[p, s]           # expected navigation time
-- mu    * sum_{p in P_old} w[p] * (1 - x[p, s0[p]])   # moved prompts
+- mu    * sum_{p in P_old} w[p] * sum_s d(s, s0[p]) * x[p, s]   # familiarity: weighted move distance
 - F     * z                                           # any restructure
 ```
 
-`mu` controls how much moves, `F` how often a restructure happens at all. `w[p]` makes it more expensive to move a prompt the user has seen recently.
+`mu` controls how much moves, `F` how often a restructure happens at all. `w[p]` makes it more expensive to move a prompt the user has opened often; `d` makes a reorder inside one list cheaper than a move to another parent.
 
 ### 4.5 Constraints
 

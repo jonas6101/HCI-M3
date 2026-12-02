@@ -141,3 +141,19 @@ def test_greedy_equals_brute_force():
         else:
             assert res.parts["total"] == pytest.approx(best, abs=1e-6)
             assert not res.moves
+
+
+def test_ip_objective_matches_recomputed_parts_with_moves():
+    """v2 move cost mu * w * d(s, s0): the solver's objective equals the recomputed parts,
+    also when prompts are reordered inside a list (0 < d < 1)."""
+    rng = random.Random(7)
+    for _ in range(20):
+        st, sc, prm = random_instance(rng)
+        tpl = build_template(st.template.R, st.template.b, st.template.D, t_c=0.07, t_r=0.25, fitts_b=0.22)
+        st = StepState(st.step, st.new, st.old, st.f, st.w, tpl)
+        res = solve_step(st, sc, prm.replace(mu=0.05))
+        if res.action == "full":
+            continue
+        parts = objective_parts(res.assignment.slot_of, st, sc, prm.replace(mu=0.05))
+        assert parts["total"] == pytest.approx(res.parts["total"], abs=1e-6)
+        assert parts["move"] == pytest.approx(res.parts["move"], abs=1e-6)
