@@ -95,7 +95,7 @@ assert Path(prompttree.__file__).resolve().parent == Path("prompttree").resolve(
 from prompttree.model import Assignment, Params, Scores, Session
 from prompttree.metrics import expected_nav_time, final_summary, step_rows, wrong_parent
 from prompttree.simulate import flip_grid, logspace, run, run_grid, state_at
-from prompttree.viz import action_heatmap, compare_view, draw_tree, heatmap, plot_over_steps, step_view
+from prompttree.viz import action_heatmap, animate_run, compare_view, draw_tree, heatmap, plot_over_steps, step_view
 
 pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30)
 print("gurobipy", gp.gurobi.version(), "| numpy", np.__version__, "| pandas", pd.__version__,
@@ -302,6 +302,18 @@ plt.show()
 pd.DataFrame([{"slot": s, "parent slot": T.slots[s].parent, "prompt": p, "title": session.title[p],
                "T(s) [s]": T.T(s), "revisits": int(ip_run[-1]["f"].get(p, 1) - 1)}
               for s in T.ids for p in [final.prompt_at().get(s)] if p]).set_index("slot")""")
+
+    md("""## 8. Animation: the session step by step
+
+The IP's tree after each of the 25 steps (use the controls to play, pause or step). **Orange**: the
+new prompt and the slot the IP gives it; **green outline and arrow**: an earlier prompt the IP moved,
+from its old slot to the new one; **↺n**: the student has re-read that prompt n times so far (this
+raises its weight in the navigation term). Every slot keeps its position in all frames, so space for
+later prompts stays empty until they arrive. The line under the tree is the step's objective split
+into its four terms.""")
+    code("""from IPython.display import HTML
+anim = animate_run(ip_run, T, revisits=session.revisits, method="ip")
+HTML(anim.to_jshtml(default_mode="once"))""")
 
     nb = nbf.v4.new_notebook()
     for kind, src in cells:

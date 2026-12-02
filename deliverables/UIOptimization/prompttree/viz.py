@@ -26,6 +26,7 @@ RED = "#C5221F"
 EDGE = "#5F6368"
 GREY = "#9AA0A6"
 TEXT = "#202124"
+PURPLE = "#9334E6"
 FIT_CMAP = plt.get_cmap("Blues")
 METHOD_COLORS = {"ideal": "#202124", "ip": ORANGE, "greedy": "#1A73E8",
                  "chronological": GREY, "human": "#9334E6"}
@@ -92,12 +93,16 @@ def _prepare(slot_of: dict[str, str], template: Template, show_empty: str, ov: d
     cands = ov.get("candidates", {})
     empties |= set(cands)
     ghosts = {s for s in ov.get("moved", {}).values() if s not in occupied}
-    display = occupied | empties | ghosts
-    for s in list(display):
+    shown = occupied | empties | ghosts
+    for s in list(shown):
+        shown |= set(template.slots[s].path)
+    reserve = set(ov.get("reserve", ()))  # keep space (and positions) for these slots, drawn only if shown
+    display = set(shown)
+    for s in reserve:
         display |= set(template.slots[s].path)
-    pos = _layout(display, occupied, set(cands), template)
+    pos = _layout(display, occupied | reserve, set(cands), template)
     depth_max = max((template.slots[s].depth for s in display), default=1)
-    return {"occupied": occupied, "display": display, "ghosts": ghosts, "cands": cands, "pos": pos,
+    return {"occupied": occupied, "display": shown, "ghosts": ghosts, "cands": cands, "pos": pos,
             "xmax": max((x for x, _ in pos.values()), default=1) + 0.6,
             "top": BOX_H / 2 + 0.08,
             "bottom": -(depth_max - 1) * LEVEL - BOX_H / 2 - (0.25 if show_T else 0.12)}
@@ -124,7 +129,9 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
     (dashed), "all" every free slot, "none" no free slots. show_T prints T(s).
     overlay keys (all optional): new (prompt), child_fit ({prompt: fit}),
     root_fit (float), candidates ({slot: (score, feasible)}), moved
-    ({prompt: old_slot}), wrong (set of prompts with a non-ideal parent).
+    ({prompt: old_slot}), wrong (set of prompts with a non-ideal parent),
+    badge ({prompt: short text} at the box's top-right corner), reserve (slots
+    that keep their space in the layout even when empty, for stable animations).
     """
     if isinstance(assignment, Assignment):
         slot_of, titles = assignment.slot_of, titles or assignment.titles
@@ -189,6 +196,9 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
             if p in child_fit:
                 ax.text(x + BOX_W / 2, y - BOX_H / 2 - 0.02, f"{child_fit[p]:.2f}", ha="right",
                         va="top", fontsize=fontsize * 0.85, color="#174EA6", fontweight="bold", zorder=3)
+            if p in ov.get("badge", {}):
+                ax.text(x + BOX_W / 2 + 0.02, y + BOX_H / 2 + 0.02, ov["badge"][p], ha="left", va="bottom",
+                        fontsize=fontsize * 0.85, color=PURPLE, fontweight="bold", zorder=5)
         else:
             w = EMPTY_W if s in cands else 0.3
             ec, ls, txt, lw = GREY, (0, (3, 2)), "", 0.8
@@ -320,6 +330,70 @@ def compare_view(trees: dict[str, dict[str, str]], template: Template, titles: d
         fig.legend(handles=_legend_handles({"wrong": True}, False), loc="lower right", fontsize=8,
                    frameon=False)
     return fig
+
+
+ACTION_TEXT_COLORS = {"new_tree": "#1A73E8", "branch": ORANGE, "restructure": GREEN, "full": RED}
+
+
+def animate_run(records: list[dict[str, Any]], template: Template,
+                revisits: list[tuple[int, str]] | None = None, method: str = "ip",
+                width: float = 12.0, interval: int = 1600, dpi: int = 90) -> Any:
+    """Animation of a run (records from simulate.run): the tree after every step.
+
+    Orange: the new prompt and its slot; green outline and arrow: a prompt that
+    moved, from its old slot; ↺n: the student re-read that prompt n times so far.
+    Every slot the run ever uses keeps its position in all frames. Returns a
+    matplotlib FuncAnimation; in a notebook show it with
+    ``IPython.display.HTML(anim.to_jshtml())``.
+    """
+    from matplotlib.animation import FuncAnimation
+
+    reserve: set[str] = set()
+    for r in records:
+        reserve |= set(r["assignment"].values()) | {m["from"] for m in r["moves"]}
+    h = tree_height({}, template, width - 0.2, "none", {"reserve": reserve}) - 0.55  # tree only
+    total = h + 1.0
+    fig, ax = plt.subplots(figsize=(width, total), dpi=dpi)
+    fig.subplots_adjust(left=0.01, right=0.99, top=1 - 0.62 / total, bottom=0.38 / total)
+    head = fig.text(0.01, 1 - 0.1 / total, "", fontsize=11, fontweight="bold", va="top", color=TEXT)
+    what = fig.text(0.01, 1 - 0.36 / total, "", fontsize=10, va="top")
+    foot = fig.text(0.01, 0.1 / total, "", fontsize=8.5, family="monospace", color=EDGE)
+    fig.legend(handles=[Patch(fc=ORANGE_FILL, ec=ORANGE, lw=2, label="new prompt"),
+                        Line2D([], [], color=GREEN, lw=2, label="moved by the IP (arrow: old → new slot)"),
+                        Line2D([], [], color=PURPLE, lw=0, marker="$↺$", ms=9, label="re-read n times")],
+               loc="upper right", bbox_to_anchor=(0.99, 1 - 0.05 / total), fontsize=8, frameon=False, ncol=3)
+    rev_at: dict[int, list[str]] = {}
+    for t, p in revisits or []:
+        rev_at.setdefault(t, []).append(p)
+
+    def frame(i: int) -> list[Any]:
+        r = records[i]
+        n, a, slot_of = r["new_prompt"], r["action"], r["assignment"]
+        moved = {m["prompt"]: m["from"] for m in r["moves"]}
+        badge = {p: f"↺{int(f - 1)}" for p, f in r["f"].items() if f > 1 and p in slot_of}
+        ax.clear()
+        draw_tree(slot_of, template, ax, show_empty="none", titles=r["titles"], legend=False,
+                  overlay={"new": n, "moved": moved, "badge": badge, "reserve": reserve})
+        head.set_text(f"{method} · step {r['step']}/{len(records)} · new prompt {n} "
+                      f"“{r['titles'].get(n, n)}”")
+        if a == "full":
+            txt = "full: no valid slot left, the prompt is not placed"
+        else:
+            where = f"in {slot_of[n]}" + (f" under {r['parent']}" if r["parent"] else " (root)")
+            txt = {"new_tree": f"new tree: {n} opens a topic {where}",
+                   "branch": f"branch: {n} goes {where}",
+                   "restructure": f"restructure: {n} goes {where}; moved "
+                                  + ", ".join(f"{m['prompt']} {m['from']} → {m['to']}" for m in r["moves"])}[a]
+        if rev_at.get(r["step"]):
+            txt += f"   ·   before this step the student re-read {', '.join(rev_at[r['step']])}"
+        what.set_text(txt)
+        what.set_color(ACTION_TEXT_COLORS.get(a, TEXT))
+        foot.set_text(objective_line(r["parts"]))
+        return []
+
+    anim = FuncAnimation(fig, frame, frames=len(records), interval=interval, repeat=False)
+    plt.close(fig)
+    return anim
 
 
 def plot_over_steps(df: Any, column: str, ax: Any = None, ylabel: str | None = None) -> Any:
