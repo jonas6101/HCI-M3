@@ -27,7 +27,7 @@ asserts this before every solve (`gurobi.size_limited` in `config.yaml`).
 .venv/bin/python scripts/make_notebooks.py
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_data.ipynb notebooks/02_pipeline.ipynb notebooks/03_simulation.ipynb
 
-# build the submission (self-contained, executed notebook + minimal requirements)
+# refresh the submission (helper files, data, requirements; re-executes the notebook, keeps its text)
 .venv/bin/python scripts/build_submission.py
 ```
 

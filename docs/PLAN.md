@@ -406,7 +406,7 @@ Each phase ends with a check that must pass before the next.
 - Record the exact model name and version in `report/assumptions.md` for the citation.
 
 ### Phase 7: Submission build and prototype export (P1)
-- `scripts/build_submission.py` builds `deliverables/UIOptimization/ui_optimization.ipynb` with `nbformat`:
+- `deliverables/UIOptimization/ui_optimization.ipynb` is edited directly; `scripts/build_submission.py` writes the helper files and `session_data.json` next to it and re-executes it without changing its cells. The notebook is:
   - **Self-contained**: the code it needs is inlined from `src/prompttree` (template, ip, metrics, the needed parts of viz), and the scores and session data are inlined as a JSON cell. Only three files are submitted, so the notebook must not import the repo package or read repo files.
   - Executed with `nbconvert` so all outputs and figures are stored in the file.
   - Sections, mirroring the course notebook's style and notation:
