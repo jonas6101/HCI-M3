@@ -305,12 +305,15 @@ pd.DataFrame([{"slot": s, "parent slot": T.slots[s].parent, "prompt": p, "title"
 
     md("""## 8. Animation: the session step by step
 
-The IP's tree after each of the 25 steps (use the controls to play, pause or step). **Orange**: the
+The IP's assignment after each of the 25 steps (use the controls to play, pause or step). Every frame
+shows all 52 slots of the fixed template (R = 4, b = 3, D = 3; roots S1 and S2 in the upper row, S3
+and S4 in the lower row), so each step is visibly a choice of slots. Each slot keeps its position in
+every frame. **Dashed**: an empty slot the next prompt could take without moving anything;
+**faint dotted**: an empty slot whose parent or left sibling is still empty (C3, C4). **Orange**: the
 new prompt and the slot the IP gives it; **green outline and arrow**: an earlier prompt the IP moved,
 from its old slot to the new one; **↺n**: the student has re-read that prompt n times so far (this
-raises its weight in the navigation term). Every slot keeps its position in all frames, so space for
-later prompts stays empty until they arrive. The line under the tree is the step's objective split
-into its four terms.""")
+raises its weight in the navigation term). The line at the bottom is the step's objective split into
+its four terms.""")
     code("""from IPython.display import HTML
 anim = animate_run(ip_run, T, revisits=session.revisits, method="ip")
 HTML(anim.to_jshtml(default_mode="once"))""")

@@ -27,6 +27,7 @@ EDGE = "#5F6368"
 GREY = "#9AA0A6"
 TEXT = "#202124"
 PURPLE = "#9334E6"
+FAINT, FAINT_TEXT = "#C4C8CD", "#AEB3B9"  # free slots that cannot be filled yet
 FIT_CMAP = plt.get_cmap("Blues")
 METHOD_COLORS = {"ideal": "#202124", "ip": ORANGE, "greedy": "#1A73E8",
                  "chronological": GREY, "human": "#9334E6"}
@@ -100,6 +101,9 @@ def _prepare(slot_of: dict[str, str], template: Template, show_empty: str, ov: d
     display = set(shown)
     for s in reserve:
         display |= set(template.slots[s].path)
+    if "roots" in ov:  # only the trees under these root slots
+        shown = {s for s in shown if template.slots[s].path[0] in ov["roots"]}
+        display = {s for s in display if template.slots[s].path[0] in ov["roots"]}
     pos = _layout(display, occupied | reserve, set(cands), template)
     depth_max = max((template.slots[s].depth for s in display), default=1)
     return {"occupied": occupied, "display": shown, "ghosts": ghosts, "cands": cands, "pos": pos,
@@ -131,7 +135,9 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
     root_fit (float), candidates ({slot: (score, feasible)}), moved
     ({prompt: old_slot}), wrong (set of prompts with a non-ideal parent),
     badge ({prompt: short text} at the box's top-right corner), reserve (slots
-    that keep their space in the layout even when empty, for stable animations).
+    that keep their space in the layout even when empty, for stable animations),
+    open (free slots the next prompt could take; other free slots are drawn faint),
+    roots (draw only the trees under these root slots).
     """
     if isinstance(assignment, Assignment):
         slot_of, titles = assignment.slot_of, titles or assignment.titles
@@ -167,7 +173,9 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
         (x0, y0), (x1, y1) = pos[par], pos[s]
         ym = (y0 - BOX_H / 2 + y1 + BOX_H / 2) / 2
         dashed = s not in occupied
-        ax.plot([x0, x0, x1, x1], [y0 - BOX_H / 2, ym, ym, y1 + BOX_H / 2], color=GREY if dashed else EDGE,
+        faint = dashed and "open" in ov and s not in ov["open"]
+        ax.plot([x0, x0, x1, x1], [y0 - BOX_H / 2, ym, ym, y1 + BOX_H / 2],
+                color=FAINT if faint else GREY if dashed else EDGE,
                 lw=0.8, ls=(0, (3, 2)) if dashed else "-", zorder=1)
 
     child_fit = ov.get("child_fit", {})
@@ -202,6 +210,9 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
         else:
             w = EMPTY_W if s in cands else 0.3
             ec, ls, txt, lw = GREY, (0, (3, 2)), "", 0.8
+            blocked = "open" in ov and s not in ov["open"] and s not in ghosts
+            if blocked:  # free, but its parent or left sibling is empty (C3, C4)
+                ec, ls = FAINT, (0, (1, 2))
             if s in ghosts:
                 ls, txt = ":", "old"
             if s in cands:
@@ -214,7 +225,7 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
                                         boxstyle="round,pad=0,rounding_size=0.06", fc="none", ec=ec,
                                         lw=lw, ls=ls, zorder=2))
             ax.text(x, y + BOX_H / 2 - 0.04, s, ha="center", va="top", fontsize=fontsize * 0.7,
-                    color=GREY, zorder=3, rotation=0 if s in cands else 90)
+                    color=FAINT_TEXT if blocked else GREY, zorder=3, rotation=0 if s in cands else 90)
             if txt:
                 ax.text(x, y - 0.06, txt, ha="center", va="center", fontsize=fontsize * 0.8,
                         color=ORANGE if (s in cands and cands[s][1]) else GREY, zorder=3)
@@ -223,7 +234,7 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
                     fontsize=fontsize * 0.75, color=GREY, zorder=3)
 
     for p, old in moved.items():
-        if p in slot_of and old in pos:
+        if p in slot_of and old in pos and slot_of[p] in pos:
             (x0, y0), (x1, y1) = pos[old], pos[slot_of[p]]
             ax.add_patch(FancyArrowPatch((x0, y0 - BOX_H / 2), (x1 - 0.15, y1 + BOX_H / 2),
                                          arrowstyle="-|>", mutation_scale=12, color=GREEN, lw=1.6,
@@ -340,28 +351,44 @@ def animate_run(records: list[dict[str, Any]], template: Template,
                 width: float = 12.0, interval: int = 1600, dpi: int = 90) -> Any:
     """Animation of a run (records from simulate.run): the tree after every step.
 
-    Orange: the new prompt and its slot; green outline and arrow: a prompt that
-    moved, from its old slot; ↺n: the student re-read that prompt n times so far.
-    Every slot the run ever uses keeps its position in all frames. Returns a
-    matplotlib FuncAnimation; in a notebook show it with
+    All slots of the template are drawn in every frame: empty ones as dashed
+    outlines with their slot id, faint where they cannot be filled yet (parent or
+    left sibling empty, C3/C4). Orange: the new prompt and its slot; green outline
+    and arrow: a prompt that moved, from its old slot; ↺n: the student re-read that
+    prompt n times so far. Every slot keeps its position in all frames; the root
+    slots are split over two rows (S1, S2 above; S3, S4 below) at the same scale.
+    Returns a matplotlib FuncAnimation; in a notebook show it with
     ``IPython.display.HTML(anim.to_jshtml())``.
     """
     from matplotlib.animation import FuncAnimation
 
-    reserve: set[str] = set()
+    reserve: set[str] = set()  # slots the run ever fills: full box width in every frame
     for r in records:
         reserve |= set(r["assignment"].values()) | {m["from"] for m in r["moves"]}
-    h = tree_height({}, template, width - 0.2, "none", {"reserve": reserve}) - 0.55  # tree only
-    total = h + 1.0
-    fig, ax = plt.subplots(figsize=(width, total), dpi=dpi)
-    fig.subplots_adjust(left=0.01, right=0.99, top=1 - 0.62 / total, bottom=0.38 / total)
+    roots = list(template.roots)
+    half = (len(roots) + 1) // 2
+    rows = [set(roots[:half]), set(roots[half:])] if len(roots) > 1 else [set(roots)]
+    preps = [_prepare({}, template, "all", {"reserve": reserve, "roots": rr}, False) for rr in rows]
+    ipu = min((width - 0.2) / (max(p["xmax"] for p in preps) + 0.1), MAX_IPU)
+    heights = [(p["top"] - p["bottom"]) * ipu for p in preps]
+    head_h, gap, foot_h = 0.62, 0.15, 0.6
+    total = head_h + sum(heights) + gap * (len(rows) - 1) + foot_h
+    fig = plt.figure(figsize=(width, total), dpi=dpi)
+    axes, y = [], total - head_h
+    for p, hh in zip(preps, heights):  # same inches per data unit in every row
+        y -= hh
+        axes.append(fig.add_axes((0.1 / width, y / total, (p["xmax"] + 0.1) * ipu / width, hh / total)))
+        y -= gap
     head = fig.text(0.01, 1 - 0.1 / total, "", fontsize=11, fontweight="bold", va="top", color=TEXT)
     what = fig.text(0.01, 1 - 0.36 / total, "", fontsize=10, va="top")
-    foot = fig.text(0.01, 0.1 / total, "", fontsize=8.5, family="monospace", color=EDGE)
+    foot = fig.text(0.01, 0.08 / total, "", fontsize=8.5, family="monospace", color=EDGE)
     fig.legend(handles=[Patch(fc=ORANGE_FILL, ec=ORANGE, lw=2, label="new prompt"),
                         Line2D([], [], color=GREEN, lw=2, label="moved by the IP (arrow: old → new slot)"),
-                        Line2D([], [], color=PURPLE, lw=0, marker="$↺$", ms=9, label="re-read n times")],
-               loc="upper right", bbox_to_anchor=(0.99, 1 - 0.05 / total), fontsize=8, frameon=False, ncol=3)
+                        Line2D([], [], color=PURPLE, lw=0, marker="$↺$", ms=9, label="re-read n times"),
+                        Patch(fc="none", ec=GREY, ls="--", label="empty slot, can be filled next"),
+                        Patch(fc="none", ec=FAINT, ls=":", label="empty slot, parent or left sibling still empty")],
+               loc="lower left", bbox_to_anchor=(0.0, 0.26 / total), fontsize=8, frameon=False,
+               ncol=5, handlelength=1.6, columnspacing=1.2)
     rev_at: dict[int, list[str]] = {}
     for t, p in revisits or []:
         rev_at.setdefault(t, []).append(p)
@@ -371,11 +398,14 @@ def animate_run(records: list[dict[str, Any]], template: Template,
         n, a, slot_of = r["new_prompt"], r["action"], r["assignment"]
         moved = {m["prompt"]: m["from"] for m in r["moves"]}
         badge = {p: f"↺{int(f - 1)}" for p, f in r["f"].items() if f > 1 and p in slot_of}
-        ax.clear()
-        draw_tree(slot_of, template, ax, show_empty="none", titles=r["titles"], legend=False,
-                  overlay={"new": n, "moved": moved, "badge": badge, "reserve": reserve})
+        free = set(valid_free_slots(slot_of, template))
+        for ax, rr in zip(axes, rows):
+            ax.clear()
+            draw_tree(slot_of, template, ax, show_empty="all", titles=r["titles"], legend=False,
+                      overlay={"new": n, "moved": moved, "badge": badge, "reserve": reserve,
+                               "open": free, "roots": rr})
         head.set_text(f"{method} · step {r['step']}/{len(records)} · new prompt {n} "
-                      f"“{r['titles'].get(n, n)}”")
+                      f"“{r['titles'].get(n, n)}” · {len(slot_of)} of {len(template.ids)} slots filled")
         if a == "full":
             txt = "full: no valid slot left, the prompt is not placed"
         else:
