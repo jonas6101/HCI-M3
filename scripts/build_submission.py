@@ -95,7 +95,7 @@ assert Path(prompttree.__file__).resolve().parent == Path("prompttree").resolve(
 from prompttree.model import Assignment, Params, Scores, Session
 from prompttree.metrics import expected_nav_time, final_summary, step_rows, wrong_parent
 from prompttree.simulate import flip_grid, logspace, run, run_grid, state_at
-from prompttree.viz import action_heatmap, animate_run, compare_view, draw_tree, heatmap, plot_over_steps, step_view
+from prompttree.viz import action_heatmap, animate_run, animation_html, compare_view, draw_tree, heatmap, plot_over_steps, step_view
 
 pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30)
 print("gurobipy", gp.gurobi.version(), "| numpy", np.__version__, "| pandas", pd.__version__,
@@ -307,8 +307,8 @@ pd.DataFrame([{"slot": s, "parent slot": T.slots[s].parent, "prompt": p, "title"
 
 The IP's assignment after each of the 25 steps (use the controls to play, pause or step). Every frame
 shows all 52 slots of the fixed template (R = 4, b = 3, D = 3; roots S1 and S2 in the upper row, S3
-and S4 in the lower row), so each step is visibly a choice of slots. Each slot keeps its position in
-every frame. **Dashed**: an empty slot the next prompt could take without moving anything;
+and S4 in the lower row), so each step is visibly a choice of slots. Every slot has the same size and
+keeps its position in every frame, filled or not. **Dashed**: an empty slot the next prompt could take without moving anything;
 **faint dotted**: an empty slot whose parent or left sibling is still empty (C3, C4). **Orange**: the
 new prompt and the slot the IP gives it; **green outline and arrow**: an earlier prompt the IP moved,
 from its old slot to the new one; **↺n**: the student has re-read that prompt n times so far (this
@@ -316,7 +316,7 @@ raises its weight in the navigation term). The line at the bottom is the step's 
 its four terms.""")
     code("""from IPython.display import HTML
 anim = animate_run(ip_run, T, revisits=session.revisits, method="ip")
-HTML(anim.to_jshtml(default_mode="once"))""")
+HTML(animation_html(anim))""")
 
     nb = nbf.v4.new_notebook()
     for kind, src in cells:

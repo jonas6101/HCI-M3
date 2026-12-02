@@ -135,7 +135,8 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
     root_fit (float), candidates ({slot: (score, feasible)}), moved
     ({prompt: old_slot}), wrong (set of prompts with a non-ideal parent),
     badge ({prompt: short text} at the box's top-right corner), reserve (slots
-    that keep their space in the layout even when empty, for stable animations),
+    that keep a full-size box and its space in the layout even when empty, for
+    stable animations),
     open (free slots the next prompt could take; other free slots are drawn faint),
     roots (draw only the trees under these root slots).
     """
@@ -208,7 +209,8 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
                 ax.text(x + BOX_W / 2 + 0.02, y + BOX_H / 2 + 0.02, ov["badge"][p], ha="left", va="bottom",
                         fontsize=fontsize * 0.85, color=PURPLE, fontweight="bold", zorder=5)
         else:
-            w = EMPTY_W if s in cands else 0.3
+            full = s in ov.get("reserve", ()) and s not in cands  # same box size as a filled slot
+            w = BOX_W if full else EMPTY_W if s in cands else 0.3
             ec, ls, txt, lw = GREY, (0, (3, 2)), "", 0.8
             blocked = "open" in ov and s not in ov["open"] and s not in ghosts
             if blocked:  # free, but its parent or left sibling is empty (C3, C4)
@@ -225,7 +227,8 @@ def draw_tree(assignment: Assignment | dict[str, str], template: Template, ax: A
                                         boxstyle="round,pad=0,rounding_size=0.06", fc="none", ec=ec,
                                         lw=lw, ls=ls, zorder=2))
             ax.text(x, y + BOX_H / 2 - 0.04, s, ha="center", va="top", fontsize=fontsize * 0.7,
-                    color=FAINT_TEXT if blocked else GREY, zorder=3, rotation=0 if s in cands else 90)
+                    color=FAINT_TEXT if blocked else GREY, zorder=3,
+                    rotation=0 if (s in cands or full) else 90)
             if txt:
                 ax.text(x, y - 0.06, txt, ha="center", va="center", fontsize=fontsize * 0.8,
                         color=ORANGE if (s in cands and cands[s][1]) else GREY, zorder=3)
@@ -348,23 +351,21 @@ ACTION_TEXT_COLORS = {"new_tree": "#1A73E8", "branch": ORANGE, "restructure": GR
 
 def animate_run(records: list[dict[str, Any]], template: Template,
                 revisits: list[tuple[int, str]] | None = None, method: str = "ip",
-                width: float = 12.0, interval: int = 1600, dpi: int = 90) -> Any:
+                width: float = 12.0, interval: int = 1600, dpi: int = 120) -> Any:
     """Animation of a run (records from simulate.run): the tree after every step.
 
     All slots of the template are drawn in every frame: empty ones as dashed
     outlines with their slot id, faint where they cannot be filled yet (parent or
     left sibling empty, C3/C4). Orange: the new prompt and its slot; green outline
     and arrow: a prompt that moved, from its old slot; ↺n: the student re-read that
-    prompt n times so far. Every slot keeps its position in all frames; the root
-    slots are split over two rows (S1, S2 above; S3, S4 below) at the same scale.
-    Returns a matplotlib FuncAnimation; in a notebook show it with
-    ``IPython.display.HTML(anim.to_jshtml())``.
+    prompt n times so far. Every slot has the same size and keeps its position in
+    all frames, so all trees look alike; the root slots are split over two rows
+    (S1, S2 above; S3, S4 below). Returns a matplotlib FuncAnimation; in a
+    notebook show it with ``IPython.display.HTML(animation_html(anim))``.
     """
     from matplotlib.animation import FuncAnimation
 
-    reserve: set[str] = set()  # slots the run ever fills: full box width in every frame
-    for r in records:
-        reserve |= set(r["assignment"].values()) | {m["from"] for m in r["moves"]}
+    reserve = set(template.ids)  # every slot the same size, filled or not: all trees look alike
     roots = list(template.roots)
     half = (len(roots) + 1) // 2
     rows = [set(roots[:half]), set(roots[half:])] if len(roots) > 1 else [set(roots)]
@@ -424,6 +425,13 @@ def animate_run(records: list[dict[str, Any]], template: Template,
     anim = FuncAnimation(fig, frame, frames=len(records), interval=interval, repeat=False)
     plt.close(fig)
     return anim
+
+
+def animation_html(anim: Any) -> str:
+    """The animation as an HTML player whose frames scale to the cell width
+    (frames are rendered at a high dpi, so they stay sharp when scaled down)."""
+    html = anim.to_jshtml(default_mode="once")
+    return html.replace('<img id="_anim_img', '<img style="max-width:100%;height:auto" id="_anim_img', 1)
 
 
 def plot_over_steps(df: Any, column: str, ax: Any = None, ylabel: str | None = None) -> Any:
