@@ -12,11 +12,15 @@ these sources to the notebook or report beyond what the group has checked.
 7. Gajos, K. Z., Everitt, K., Tan, D. S., Czerwinski, M. and Weld, D. S. (2008). *Predictability and Accuracy in Adaptive User Interfaces.* CHI 2008. https://kgajos.seas.harvard.edu/papers/kgajos-chi08-predictability.pdf
 8. Dayama, N. R., Shiripour, M., Oulasvirta, A., Ivanko, E. and Karrenbauer, A. *Foraging-based Optimization of Menu Systems.* Integer programming for hierarchical menus. https://arxiv.org/abs/2005.01292
 
+9. Card, S. K., Moran, T. P. and Newell, A. (1983). *The Psychology of Human-Computer Interaction.* Lawrence Erlbaum. Model Human Processor (cognitive cycle 70 ms).
+10. MacKenzie, I. S., Sellen, A. and Buxton, W. (1991). *A comparison of input devices in elemental pointing and dragging tasks.* CHI 1991. Mouse pointing throughput.
+
 ## Course material and tools
 
-9. HCI 2026, Milestone 3 notebook `HCI2026_Milestone3.ipynb` (Moodle). **Not yet available in `reference/`**; notation follows PLAN Section 4 until it is added.
-10. Gurobi Optimization, LLC. *Gurobi Optimizer*, version 14.0.0 (pip package `gurobipy`, restricted license).
+11. HCI 2026, Milestone 3 notebook `HCI2026_Milestone3.ipynb` (Moodle). **Not yet available in `reference/`**; notation follows PLAN Section 4 until it is added.
+12. Gurobi Optimization, LLC. *Gurobi Optimizer*, version 14.0.0 (pip package `gurobipy`, restricted license).
+13. HCI 2026 lecture slides (ETH Zürich): W8-1 *Computational Design*; W8-2 *Computational Design II*; W9-1 *User modeling: perception, cognition, and motor actions*; W9-2 *User modeling: Motor actions*.
 
 ## Judge model
 
-11. Reported results use the **oracle judge** (scores derived from the group's ideal tree, `src/prompttree/judge.py`); no LLM was used. If Phase 6 is completed, add the exact LLM model name and version here and in `assumptions.md`.
+14. Reported results use the **oracle judge** (scores derived from the group's ideal tree, `src/prompttree/judge.py`); no LLM was used. If Phase 6 is completed, add the exact LLM model name and version here and in `assumptions.md`.

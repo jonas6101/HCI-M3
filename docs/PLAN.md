@@ -274,11 +274,12 @@ Start values. Each goes into `config.yaml` and `report/assumptions.md` with a ju
 | Param | Start | Justification to write up |
 |---|---|---|
 | `R, b, D` | 4, 3, 3 | Fits a sidebar; depth 3 keeps paths short. Literature favours shallower, broader trees (see `references.md`); compare a flatter template in the P3 what-if |
-| `t_c` | 1.0 s | Click or expand time; replace with the course notebook's value if it has one |
-| `t_r` | 0.5 s | Reading time per label; linear scan suits unfamiliar items (Sears and Shneiderman 1994) |
+| `t_r` | 0.25 s | Reading time per label: 2.9 words at 680 words/min (lecture W9-1) |
+| `tau_C` | 0.07 s | One cognitive-processor cycle per level (Model Human Processor, lecture W9) |
+| `fitts_a, fitts_b` | 0 s, 0.22 s/bit | Pointing at row k (Fitts' law), 1 / 4.5 bits/s for the mouse (MacKenzie et al. 1991, lecture W9-2) |
 | `alpha` | 1.0 | Fit is the reference unit |
-| `beta` | 0.1 | Converts seconds of expected navigation time into fit units |
-| `mu` | 0.3 | Per weighted moved prompt; spatial instability costs (adaptive interface literature) |
+| `beta` | 0.25 | Converts seconds of expected navigation time into fit units; one level at k = 2 is about one judge step |
+| `mu` | 0.3 | Per unit of weighted move distance w·d; spatial instability costs (adaptive interface literature) |
 | `F` | 0.2 | One-time cost of any visible restructure |
 | `tau` | 0.25 | A child must at least loosely relate to its parent (judge score 2) |
 | `noise` | 0.0 | Oracle judge noise; sensitivity run at 0.2 |

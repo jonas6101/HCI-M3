@@ -46,8 +46,8 @@ slots = pd.DataFrame([{"slot": s, "parent": sl.parent, "k": sl.k, "prev": sl.pre
                        "path": " > ".join(sl.path), "T(s) [s]": sl.T} for s, sl in T.slots.items()])
 slots.to_csv(TAB / "template_slots.csv", index=False)
 slots.head(8)'''),
-    ("code", '''checks = {"S1": 1.5, "S2": 2.0, "S1.1": 3.0, "S1.2": 3.5, "S1.1.1": 4.5}
-pd.DataFrame([{"slot": s, "T(s)": T.T(s), "expected": v, "ok": abs(T.T(s) - v) < 1e-9} for s, v in checks.items()])'''),
+    ("code", '''checks = {"S1": 0.67, "S2": 1.08, "S1.1": 1.34, "S1.2": 1.75, "S1.1.1": 2.01}  # PLAN 4.1, rounded
+pd.DataFrame([{"slot": s, "T(s)": T.T(s), "expected": v, "ok": abs(T.T(s) - v) < 0.005} for s, v in checks.items()])'''),
     ("code", '''print("T(s) by depth:", slots.groupby("depth")["T(s) [s]"].agg(["min", "max", "count"]).to_dict("index"))
 from prompttree.viz import draw_tree
 from prompttree.model import Assignment

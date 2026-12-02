@@ -383,7 +383,7 @@ ax = draw_tree(final, T, show_empty="none", show_T=True,
                overlay={"wrong": wrong_parent(final.slot_of, session, T)}, title="Final IP tree after 25 prompts")
 plt.show()
 pd.DataFrame([{"slot": s, "parent slot": T.slots[s].parent, "prompt": p, "title": session.title[p],
-               "T(s) [s]": T.T(s), "revisits": int(ip_run[-1]["f"].get(p, 1) - 1)}
+               "T(s) [s]": round(T.T(s), 2), "revisits": int(ip_run[-1]["f"].get(p, 1) - 1)}
               for s in T.ids for p in [final.prompt_at().get(s)] if p]).set_index("slot")""")
 
     md("""## 8. Animation: the session step by step
