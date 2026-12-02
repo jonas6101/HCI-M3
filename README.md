@@ -2,62 +2,44 @@
 
 **Designing Prompt Trees for Coherent and Fast Navigation** (HCI 2026, Milestone 3: UI Optimization)
 
-Our prototype shows the prompts a student sends to an LLM as a tree in the sidebar: broad questions
-on top, follow-ups underneath. Each time a new prompt arrives, an integer program (Gurobi) assigns
-*all* prompts to the slots of a fixed sidebar template (4 roots, 3 children per slot, depth 3),
-trading off parent-child fit (scored by a judge), navigation time to revisited prompts, and
-stability (moves break spatial memory). The plan and full formulation are in
-[docs/PLAN.md](docs/PLAN.md).
+Our prototype shows every prompt a student sends to an LLM as a node in a sidebar tree: broad
+questions on top, follow-ups underneath. Each time a new prompt arrives, an integer program (Gurobi)
+re-assigns all prompts to the slots of a fixed sidebar template (2 trees, 4 children per slot, depth 3).
+It trades off the semantic fit of every parent–child pair, the navigation time to the prompts the
+student returns to, and familiarity (moving learned prompts costs more, the farther they move). Every
+list shows three items; a fourth is folded behind a "▸ more" row and costs one extra click.
 
-## Setup
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt     # also installs src/prompttree in editable mode
-.venv/bin/python -m pytest                    # template, IP worked example, greedy vs brute force
-```
-
-Gurobi's pip package ships a restricted license (≤ 2,000 variables and constraints); the model
-asserts this before every solve (`gurobi.size_limited` in `config.yaml`).
-
-## Run
-
-```bash
-# regenerate and execute the analysis notebooks (outputs/ figures, tables, runs)
-.venv/bin/python scripts/make_notebooks.py
-.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_data.ipynb notebooks/02_pipeline.ipynb notebooks/03_simulation.ipynb
-
-# build the submission (self-contained, executed notebook + minimal requirements)
-.venv/bin/python scripts/build_submission.py
-```
-
-| Notebook | Question |
-|---|---|
-| `notebooks/01_data.ipynb` | Slot template and T(s); ideal tree; arrival order with intended outcomes |
-| `notebooks/02_pipeline.ipynb` | One step: oracle judge → IP → decoded action; model size and runtime |
-| `notebooks/03_simulation.ipynb` | Full session for all methods; what-if (μ × β grid, single-step flip); judge noise; template shape; prototype export |
+The formulation, its sources and the results are explained in
+[report/draft_report.md](report/draft_report.md).
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `config.yaml` | every parameter (justified in `report/assumptions.md`) |
-| `data/ideal_tree.yaml` | scripted session: ideal tree, arrival order, revisits (**draft, group review needed**) |
-| `data/human_incremental.csv` | human-made design, to be filled by a group member who has not seen the IP results |
-| `data/scores/oracle.json` | oracle judge scores (written once) |
-| `src/prompttree/` | `template` (slots, T(s), `nav_time`), `model` (assignment, validation, session, scores), `judge` (oracle), `ip` (Gurobi model, greedy mode), `baselines` (chronological, human replay), `simulate` (runs, what-if), `metrics`, `viz`, `export` |
-| `outputs/` | `runs/<score_source>/<method>/step_XX.json`, `figures/`, `tables/` |
-| `prototype_export/<method>/session.json` | tree after every step, for the Milestone 4 prototype |
-| `report/` | `outline.md` (PDF skeleton with page budget and assets), `assumptions.md`, `references.md`, `blog_assets.md` |
-| `deliverables/UIOptimization/` | `ui_optimization.ipynb` (self-contained, executed) and `requirements.txt`; the group adds the PDF |
+| `deliverables/UIOptimization/ui_optimization.ipynb` | The submission notebook: problem, parameters, the integer program (gurobipy), the case step by step, alternatives, what-if analysis, final design |
+| `deliverables/UIOptimization/utils.py` | Slot template and navigation time (with the fold rule), session and oracle judge, per-step state, baselines, running a method, metrics, export |
+| `deliverables/UIOptimization/visualization.py` | Tree figures, step view, comparison of methods, animation |
+| `deliverables/UIOptimization/session.yaml` | The case: ideal tree, arrival order, revisits, and a slot for the human-made design |
+| `deliverables/UIOptimization/export/ip_session.json` | The IP's tree after every step, for the Milestone 4 prototype |
+| `deliverables/UIOptimization/requirements.txt` | Packages the notebook needs |
+| `report/draft_report.md` | Draft of the "UI Optimization" PDF |
+| `tests/test_utils.py` | Tests of the helpers and of the IP (the IP cell is executed from the notebook) |
 
-## Methods
+## Run
 
-| Method | Description |
-|---|---|
-| `chronological` | no judge; fill slots breadth-first in arrival order (simple baseline) |
-| `human` | group member places each prompt by hand (replayed from the CSV) |
-| `greedy` | judge + IP with old prompts fixed: best free slot only (the "simple rule") |
-| `ip` | judge + full IP (may move earlier prompts) |
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace deliverables/UIOptimization/ui_optimization.ipynb
+```
 
-The `ideal` tree is the evaluation target, not a method.
+Or open the notebook in VS Code / Jupyter with the `.venv` kernel and run all cells from its folder.
+Gurobi's pip package ships a size-limited license (2,000 variables and constraints); the case needs
+at most 463 variables and 634 constraints per step.
+
+## Human-made design
+
+`session.yaml` has a `human_design` block: a group member who has not seen the IP's results fills in,
+for every step, the slot of the new prompt and any moves. The notebook adds the design to the
+comparison (Section 5) as soon as every slot is filled in.

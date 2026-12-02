@@ -1,0 +1,590 @@
+{
+ "method": "ip",
+ "template": {
+  "R": 2,
+  "b": 4,
+  "D": 3,
+  "visible": 3
+ },
+ "prompts": {
+  "q01": {
+   "title": "Backpropagation",
+   "text": "How does backpropagation compute the gradients?"
+  },
+  "q02": {
+   "title": "Deep learning",
+   "text": "What is deep learning, and how does a neural network learn from data?"
+  },
+  "q03": {
+   "title": "Optimizers (Adam)",
+   "text": "What does an optimizer such as Adam do?"
+  },
+  "q04": {
+   "title": "Chain rule, step by step",
+   "text": "Can you walk me through the chain rule in backpropagation step by step?"
+  },
+  "q05": {
+   "title": "Overfitting",
+   "text": "Why does my network overfit, and how do I notice it?"
+  },
+  "q06": {
+   "title": "Activation functions",
+   "text": "Should I use ReLU or sigmoid as the activation function?"
+  },
+  "q07": {
+   "title": "Learning rate for Adam",
+   "text": "How do I choose the learning rate for Adam?"
+  },
+  "q08": {
+   "title": "Vanishing gradients",
+   "text": "Why do my gradients vanish with sigmoid activations?"
+  },
+  "q09": {
+   "title": "French Revolution",
+   "text": "What caused the French Revolution?"
+  },
+  "q10": {
+   "title": "Revolution and Europe",
+   "text": "How did the French Revolution change politics in Europe?"
+  }
+ },
+ "steps": [
+  {
+   "step": 1,
+   "new_prompt": "q01",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "new_prompt": "q02",
+   "action": "restructure",
+   "moves": [
+    {
+     "prompt": "q01",
+     "from": "S1",
+     "to": "S1.1"
+    }
+   ],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "new_prompt": "q03",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "new_prompt": "q04",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "new_prompt": "q05",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "new_prompt": "q06",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S1.4",
+     "parent_slot": "S1",
+     "position": 4,
+     "folded": true,
+     "prompt_id": "q06",
+     "title": "Activation functions"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "new_prompt": "q07",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S1.4",
+     "parent_slot": "S1",
+     "position": 4,
+     "folded": true,
+     "prompt_id": "q06",
+     "title": "Activation functions"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q07",
+     "title": "Learning rate for Adam"
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "new_prompt": "q08",
+   "action": "restructure",
+   "moves": [
+    {
+     "prompt": "q05",
+     "from": "S1.3",
+     "to": "S1.4"
+    },
+    {
+     "prompt": "q06",
+     "from": "S1.4",
+     "to": "S1.3"
+    }
+   ],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q06",
+     "title": "Activation functions"
+    },
+    {
+     "slot": "S1.4",
+     "parent_slot": "S1",
+     "position": 4,
+     "folded": true,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q07",
+     "title": "Learning rate for Adam"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q08",
+     "title": "Vanishing gradients"
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "new_prompt": "q09",
+   "action": "new_tree",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q09",
+     "title": "French Revolution"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q06",
+     "title": "Activation functions"
+    },
+    {
+     "slot": "S1.4",
+     "parent_slot": "S1",
+     "position": 4,
+     "folded": true,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q07",
+     "title": "Learning rate for Adam"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q08",
+     "title": "Vanishing gradients"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "new_prompt": "q10",
+   "action": "branch",
+   "moves": [],
+   "tree": [
+    {
+     "slot": "S1",
+     "parent_slot": null,
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q02",
+     "title": "Deep learning"
+    },
+    {
+     "slot": "S2",
+     "parent_slot": null,
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q09",
+     "title": "French Revolution"
+    },
+    {
+     "slot": "S1.1",
+     "parent_slot": "S1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q01",
+     "title": "Backpropagation"
+    },
+    {
+     "slot": "S1.2",
+     "parent_slot": "S1",
+     "position": 2,
+     "folded": false,
+     "prompt_id": "q03",
+     "title": "Optimizers (Adam)"
+    },
+    {
+     "slot": "S1.3",
+     "parent_slot": "S1",
+     "position": 3,
+     "folded": false,
+     "prompt_id": "q06",
+     "title": "Activation functions"
+    },
+    {
+     "slot": "S1.4",
+     "parent_slot": "S1",
+     "position": 4,
+     "folded": true,
+     "prompt_id": "q05",
+     "title": "Overfitting"
+    },
+    {
+     "slot": "S2.1",
+     "parent_slot": "S2",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q10",
+     "title": "Revolution and Europe"
+    },
+    {
+     "slot": "S1.1.1",
+     "parent_slot": "S1.1",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q04",
+     "title": "Chain rule, step by step"
+    },
+    {
+     "slot": "S1.2.1",
+     "parent_slot": "S1.2",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q07",
+     "title": "Learning rate for Adam"
+    },
+    {
+     "slot": "S1.3.1",
+     "parent_slot": "S1.3",
+     "position": 1,
+     "folded": false,
+     "prompt_id": "q08",
+     "title": "Vanishing gradients"
+    }
+   ]
+  }
+ ]
+}
