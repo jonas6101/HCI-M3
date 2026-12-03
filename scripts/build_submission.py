@@ -28,7 +28,6 @@ from nbconvert.preprocessors import ExecutePreprocessor
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from prompttree.baselines import load_human_csv  # noqa: E402
 from prompttree.judge import OracleJudge, collect_scores, load_scores  # noqa: E402
 from prompttree.model import load_config, load_session, params_from_config  # noqa: E402
 
@@ -129,8 +128,8 @@ def score_source(cfg: dict) -> str:
 
 
 def build_data() -> dict:
-    """Content of session_data.json: both sessions (each with its judge scores and, for the
-    short one, the human design), the parameters and the what-if grid.
+    """Content of session_data.json: both sessions (each with its judge scores), the
+    parameters and the what-if grid.
 
     ``short`` is the main session (data/ideal_tree.yaml, scores from data/scores). ``long`` is
     the optional longer session; its oracle scores are derived from its reference tree here.
@@ -141,10 +140,8 @@ def build_data() -> dict:
     long_ = load_session(str(ROOT / cfg["paths"]["session_long"]))
     params = params_from_config(cfg)
     sessions = {
-        "short": {"session": short.to_dict(), "scores": load_scores(score_source(cfg)).to_dict(),
-                  "human_rows": load_human_csv(str(ROOT / cfg["paths"]["human"]))},
-        "long": {"session": long_.to_dict(), "scores": collect_scores(OracleJudge(long_), long_).to_dict(),
-                 "human_rows": None},
+        "short": {"session": short.to_dict(), "scores": load_scores(score_source(cfg)).to_dict()},
+        "long": {"session": long_.to_dict(), "scores": collect_scores(OracleJudge(long_), long_).to_dict()},
     }
     return {"sessions": sessions, "params": params.__dict__, "whatif": cfg["whatif"]}
 

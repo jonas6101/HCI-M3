@@ -967,8 +967,7 @@
      "p24": "Early-stopping metric",
      "p25": "Choosing lambda"
     }
-   },
-   "human_rows": null
+   }
   },
   "long": {
    "session": {
@@ -2733,8 +2732,7 @@
      "q35": "Batch size and GPU memory",
      "q36": "Restoring the best weights"
     }
-   },
-   "human_rows": null
+   }
   }
  },
  "params": {
