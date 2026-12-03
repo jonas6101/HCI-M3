@@ -6,4 +6,6 @@ We used Claude to help us write some helper code and implement the visualization
 
 **utils.py:** The AI helped implement our own design (slot-tree template, navigation-time model, objective, baselines and metrics) and wrote the loading and formatting helpers; we reviewed and tested the code.
 
+**Parameter values:** For model parameters that need an assumption, we started from the numbers in the lecture slides and asked the AI to find comparable settings and citable sources in the literature. For example, `t_r` is based on the reading rate on the slides (680 words/min), compared with menu-scanning models (Cockburn et al. 2007), and `tau_C` uses the Model Human Processor's 70 ms cognitive cycle from the slides, traced back to Card, Moran & Newell (1983). We checked that the cited sources are real before using them.
+
 The optimazation problem formulation, modelling choices, analysis and report are our own work. Detailed development process can be read in our blog.
