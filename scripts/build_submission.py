@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from prompttree.baselines import load_human_csv  # noqa: E402
-from prompttree.judge import load_scores  # noqa: E402
+from prompttree.judge import OracleJudge, collect_scores, load_scores  # noqa: E402
 from prompttree.model import load_config, load_session, params_from_config  # noqa: E402
 
 OUT = ROOT / "deliverables" / "UIOptimization"
@@ -129,14 +129,24 @@ def score_source(cfg: dict) -> str:
 
 
 def build_data() -> dict:
-    """Content of session_data.json: session, judge scores, parameters, human design, what-if grid."""
+    """Content of session_data.json: both sessions (each with its judge scores and, for the
+    short one, the human design), the parameters and the what-if grid.
+
+    ``short`` is the main session (data/ideal_tree.yaml, scores from data/scores). ``long`` is
+    the optional longer session; its oracle scores are derived from its reference tree here.
+    Each session brings its own template (R, b, D); the other parameters are shared.
+    """
     cfg = load_config(str(ROOT / "config.yaml"))
-    session = load_session(str(ROOT / cfg["paths"]["session"]))
-    scores = load_scores(score_source(cfg))
-    human = load_human_csv(str(ROOT / cfg["paths"]["human"]))
+    short = load_session(str(ROOT / cfg["paths"]["session"]))
+    long_ = load_session(str(ROOT / cfg["paths"]["session_long"]))
     params = params_from_config(cfg)
-    return {"session": session.to_dict(), "scores": scores.to_dict(), "params": params.__dict__,
-            "human_rows": human, "whatif": cfg["whatif"]}
+    sessions = {
+        "short": {"session": short.to_dict(), "scores": load_scores(score_source(cfg)).to_dict(),
+                  "human_rows": load_human_csv(str(ROOT / cfg["paths"]["human"]))},
+        "long": {"session": long_.to_dict(), "scores": collect_scores(OracleJudge(long_), long_).to_dict(),
+                 "human_rows": None},
+    }
+    return {"sessions": sessions, "params": params.__dict__, "whatif": cfg["whatif"]}
 
 
 def check_ip_cell(nb: nbf.NotebookNode) -> None:

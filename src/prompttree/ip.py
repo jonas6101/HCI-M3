@@ -95,7 +95,8 @@ def solve_step(state: StepState, scores: Scores, params: Params, allow_moves: bo
     if m.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD):
         m.computeIIS()
         iis = [c.ConstrName for c in m.getConstrs() if c.IISConstr]
-        print(f"step {state.step}: infeasible, no valid slot for {state.new}. IIS: {iis}")
+        print(f"step {state.step}: infeasible, no valid slot for {state.new} "
+              f"(IIS of {len(iis)} constraints, e.g. {', '.join(iis[:4])})")
         return StepResult(action="full", assignment=Assignment(dict(state.old), dict(state.titles)),
                           status="infeasible", gap=float("nan"), **base)
     if m.SolCount == 0:

@@ -32,6 +32,7 @@ gurobi:
 
 paths:
   session: data/ideal_tree.yaml
+  session_long: data/ideal_tree_long.yaml   # optional longer session (template 3/3/3), SESSION = "long" in the notebook
   human: data/human_incremental.csv
   scores: data/scores
   runs: outputs/runs
