@@ -123,14 +123,9 @@ def ip_code() -> str:
 
 
 def score_source(cfg: dict) -> str:
-    """Headline results use the oracle scores; LLM scores are added separately (llm_source)."""
-    return str(ROOT / cfg["paths"]["scores"] / "oracle.json")
-
-
-def llm_source(cfg: dict) -> str | None:
-    """LLM judge scores (PLAN Phase 6) for the comparison cell, if produced."""
+    """LLM scores if Phase 6 produced them, otherwise the oracle scores."""
     llm = sorted((ROOT / cfg["paths"]["scores"]).glob("llm_*.json"))
-    return str(llm[0]) if llm else None
+    return str(llm[0] if llm else ROOT / cfg["paths"]["scores"] / "oracle.json")
 
 
 def build_data() -> dict:
@@ -140,10 +135,8 @@ def build_data() -> dict:
     scores = load_scores(score_source(cfg))
     human = load_human_csv(str(ROOT / cfg["paths"]["human"]))
     params = params_from_config(cfg)
-    llm = llm_source(cfg)
     return {"session": session.to_dict(), "scores": scores.to_dict(), "params": params.__dict__,
-            "human_rows": human, "whatif": cfg["whatif"],
-            "scores_llm": load_scores(llm).to_dict() if llm else None}
+            "human_rows": human, "whatif": cfg["whatif"]}
 
 
 def check_ip_cell(nb: nbf.NotebookNode) -> None:
