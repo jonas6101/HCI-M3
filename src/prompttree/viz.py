@@ -1,7 +1,7 @@
 """Tree rendering and overlays (PLAN Section 10), matplotlib only.
 
 Colours are the same in every figure: new prompt / chosen slot orange, moved
-prompt green, parent that differs from the ideal tree red, judge fit as blue shade.
+prompt green, parent that differs from the reference tree red, judge fit as blue shade.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ TEXT = "#202124"
 PURPLE = "#9334E6"
 FAINT, FAINT_TEXT = "#C4C8CD", "#AEB3B9"  # free slots that cannot be filled yet
 FIT_CMAP = plt.get_cmap("Blues")
-METHOD_COLORS = {"ideal": "#202124", "ip": ORANGE, "greedy": "#1A73E8",
+METHOD_COLORS = {"ideal": "#202124", "reference": "#202124", "ip": ORANGE, "greedy": "#1A73E8",
                  "chronological": GREY, "human": "#9334E6"}
 ACTION_COLORS = {"new_tree": "#1A73E8", "branch": "#9AA0A6", "restructure": GREEN, "full": RED}
 
@@ -281,7 +281,7 @@ def _legend_handles(ov: dict[str, Any], empties: bool) -> list[Any]:
     if ov.get("moved"):
         h.append(Line2D([], [], color=GREEN, lw=2, label="moved prompt (arrow: old → new slot)"))
     if ov.get("wrong"):
-        h.append(Line2D([], [], color=RED, lw=0, marker="s", label="parent differs from ideal tree"))
+        h.append(Line2D([], [], color=RED, lw=0, marker="s", label="parent differs from reference tree"))
     return h
 
 
@@ -328,7 +328,7 @@ def compare_view(trees: dict[str, dict[str, str]], template: Template, titles: d
                  wrong: dict[str, set[str]] | None = None, subtitles: dict[str, str] | None = None,
                  width: float = 12) -> Any:
     """Trees of several methods for the same step, stacked; red titles where the
-    parent differs from the ideal tree."""
+    parent differs from the reference tree."""
     heights = [tree_height(t, template, width - 0.2, "none") for t in trees.values()]
     total = sum(heights) + 0.4
     fig, axes = plt.subplots(len(trees), 1, figsize=(width, total),

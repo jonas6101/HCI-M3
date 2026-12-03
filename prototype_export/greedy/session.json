@@ -12,8 +12,8 @@
    "text": "How does the chain rule apply in backprop?"
   },
   "p02": {
-   "title": "Optimizers: SGD, momentum, Adam",
-   "text": "How do the optimizers SGD, SGD with momentum and Adam differ?"
+   "title": "Optimizer and training settings",
+   "text": "Which optimizer and training settings should I use for the exercise network: SGD or Adam, which learning rate, which batch size?"
   },
   "p03": {
    "title": "Adam vs. SGD",
@@ -37,7 +37,7 @@
   },
   "p08": {
    "title": "Overfitting",
-   "text": "My training loss keeps falling but the validation accuracy gets worse. Is the network overfitting?"
+   "text": "My training loss keeps falling but the validation accuracy gets worse. Is the network overfitting, and what can I do about it?"
   },
   "p09": {
    "title": "Dropout",
@@ -64,8 +64,8 @@
    "text": "What do beta1 and beta2 in Adam control, and should I change the defaults?"
   },
   "p15": {
-   "title": "Batch size and learning rate",
-   "text": "If I double the batch size, should I also change the learning rate?"
+   "title": "Noise of small batches",
+   "text": "Why are the gradient updates noisier with a small mini-batch?"
   },
   "p16": {
    "title": "ReLU vs. vanishing gradients",
@@ -96,12 +96,12 @@
    "text": "How do Xavier and He initialization keep the gradients from vanishing or exploding?"
   },
   "p23": {
-   "title": "Weight decay with Adam",
-   "text": "Is weight decay the same as L2 regularization when I use Adam?"
+   "title": "L2 on bias terms",
+   "text": "Should the bias terms also be penalized by L2 regularization?"
   },
   "p24": {
-   "title": "Validation split size",
-   "text": "How large should the validation split be?"
+   "title": "Early-stopping metric",
+   "text": "Should early stopping monitor the validation loss or the validation accuracy?"
   },
   "p25": {
    "title": "Choosing lambda",
@@ -139,7 +139,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     }
    ]
   },
@@ -159,7 +159,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S2.1",
@@ -185,7 +185,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S2.1",
@@ -217,7 +217,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -255,7 +255,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -299,7 +299,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -349,7 +349,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -405,7 +405,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -467,7 +467,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -535,7 +535,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -609,7 +609,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -689,7 +689,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -775,7 +775,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -867,7 +867,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -903,7 +903,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -965,7 +965,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1001,7 +1001,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1069,7 +1069,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1105,7 +1105,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1179,7 +1179,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1215,7 +1215,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1295,7 +1295,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1331,7 +1331,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1417,7 +1417,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1453,7 +1453,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1545,7 +1545,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1581,7 +1581,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1679,7 +1679,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1715,7 +1715,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1819,7 +1819,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -1855,7 +1855,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -1945,7 +1945,7 @@
      "slot": "S4.2.1",
      "parent_slot": "S4.2",
      "prompt_id": "p23",
-     "title": "Weight decay with Adam"
+     "title": "L2 on bias terms"
     }
    ]
   },
@@ -1965,7 +1965,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -2001,7 +2001,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -2091,13 +2091,13 @@
      "slot": "S4.2.1",
      "parent_slot": "S4.2",
      "prompt_id": "p23",
-     "title": "Weight decay with Adam"
+     "title": "L2 on bias terms"
     },
     {
-     "slot": "S4.2.2",
-     "parent_slot": "S4.2",
+     "slot": "S4.3.1",
+     "parent_slot": "S4.3",
      "prompt_id": "p24",
-     "title": "Validation split size"
+     "title": "Early-stopping metric"
     }
    ]
   },
@@ -2117,7 +2117,7 @@
      "slot": "S2",
      "parent_slot": null,
      "prompt_id": "p02",
-     "title": "Optimizers: SGD, momentum, Adam"
+     "title": "Optimizer and training settings"
     },
     {
      "slot": "S3",
@@ -2153,7 +2153,7 @@
      "slot": "S2.3",
      "parent_slot": "S2",
      "prompt_id": "p15",
-     "title": "Batch size and learning rate"
+     "title": "Noise of small batches"
     },
     {
      "slot": "S3.1",
@@ -2243,19 +2243,19 @@
      "slot": "S4.2.1",
      "parent_slot": "S4.2",
      "prompt_id": "p23",
-     "title": "Weight decay with Adam"
+     "title": "L2 on bias terms"
     },
     {
      "slot": "S4.2.2",
      "parent_slot": "S4.2",
-     "prompt_id": "p24",
-     "title": "Validation split size"
-    },
-    {
-     "slot": "S4.2.3",
-     "parent_slot": "S4.2",
      "prompt_id": "p25",
      "title": "Choosing lambda"
+    },
+    {
+     "slot": "S4.3.1",
+     "parent_slot": "S4.3",
+     "prompt_id": "p24",
+     "title": "Early-stopping metric"
     }
    ]
   }

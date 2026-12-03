@@ -41,8 +41,8 @@ trees:
             title: "Epsilon for gradient check"
 
   - id: p02
-    text: "How do the optimizers SGD, SGD with momentum and Adam differ?"
-    title: "Optimizers: SGD, momentum, Adam"
+    text: "Which optimizer and training settings should I use for the exercise network: SGD or Adam, which learning rate, which batch size?"
+    title: "Optimizer and training settings"
     children:
       - id: p03
         text: "Should I use Adam or plain SGD for the exercise network?"
@@ -66,11 +66,11 @@ trees:
         title: "Mini-batch size"
         children:
           - id: p15
-            text: "If I double the batch size, should I also change the learning rate?"
-            title: "Batch size and learning rate"
+            text: "Why are the gradient updates noisier with a small mini-batch?"
+            title: "Noise of small batches"
 
   - id: p08
-    text: "My training loss keeps falling but the validation accuracy gets worse. Is the network overfitting?"
+    text: "My training loss keeps falling but the validation accuracy gets worse. Is the network overfitting, and what can I do about it?"
     title: "Overfitting"
     children:
       - id: p09
@@ -85,8 +85,8 @@ trees:
         title: "L2 regularization"
         children:
           - id: p23
-            text: "Is weight decay the same as L2 regularization when I use Adam?"
-            title: "Weight decay with Adam"
+            text: "Should the bias terms also be penalized by L2 regularization?"
+            title: "L2 on bias terms"
           - id: p25
             text: "How do I choose the regularization strength lambda?"
             title: "Choosing lambda"
@@ -98,8 +98,8 @@ trees:
             text: "How many epochs of patience should early stopping wait?"
             title: "Early-stopping patience"
           - id: p24
-            text: "How large should the validation split be?"
-            title: "Validation split size"
+            text: "Should early stopping monitor the validation loss or the validation accuracy?"
+            title: "Early-stopping metric"
 
 # expect: intended outcome at arrival (new_tree | branch | restructure).
 arrival_order:

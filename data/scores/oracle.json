@@ -631,7 +631,7 @@
  },
  "titles": {
   "p01": "Chain rule in backprop",
-  "p02": "Optimizers: SGD, momentum, Adam",
+  "p02": "Optimizer and training settings",
   "p03": "Adam vs. SGD",
   "p04": "Choosing the learning rate",
   "p05": "Backpropagation",
@@ -644,7 +644,7 @@
   "p12": "Early-stopping patience",
   "p13": "Gradient checking",
   "p14": "Adam's beta1 and beta2",
-  "p15": "Batch size and learning rate",
+  "p15": "Noise of small batches",
   "p16": "ReLU vs. vanishing gradients",
   "p17": "Early stopping",
   "p18": "Epsilon for gradient check",
@@ -652,8 +652,8 @@
   "p20": "Learning-rate schedules",
   "p21": "Mini-batch size",
   "p22": "Xavier / He initialization",
-  "p23": "Weight decay with Adam",
-  "p24": "Validation split size",
+  "p23": "L2 on bias terms",
+  "p24": "Early-stopping metric",
   "p25": "Choosing lambda"
  }
 }
