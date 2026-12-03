@@ -237,8 +237,6 @@ With 52 slots: `52 * |P| + 53` variables and about `53 * |P| + 286` constraints.
 
 `data/ideal_tree.yaml`. The agent drafts it; the group reviews the prompts before results are reported.
 
-Optional second input: `data/ideal_tree_long.yaml` (36 prompts, template 3/3/3, so it stays within the pip license). The broad question of each topic arrives late while the three root slots are full, so the IP has to rearrange several prompts at once. The submission notebook selects it with `SESSION = "long"` in its first code cell; all reported numbers use the short session. Its oracle scores are derived by `build_submission.py`.
-
 ```yaml
 session: nn_exercise_sheet
 template: {R: 4, b: 3, D: 3}

@@ -43,7 +43,6 @@ asserts this before every solve (`gurobi.size_limited` in `config.yaml`).
 |---|---|
 | `config.yaml` | every parameter (justified in `report/assumptions.md`) |
 | `data/ideal_tree.yaml` | scripted session: ideal tree, arrival order, revisits (**draft, group review needed**) |
-| `data/ideal_tree_long.yaml` | optional longer session (36 prompts, template 3/3/3) with late topic questions; chosen with `SESSION = "long"` at the top of the submission notebook |
 | `data/human_incremental.csv` | human-made design, to be filled by a group member who has not seen the IP results |
 | `data/scores/oracle.json` | oracle judge scores (written once) |
 | `src/prompttree/` | `template` (slots, T(s), `nav_time`), `model` (assignment, validation, session, scores), `judge` (oracle), `ip` (Gurobi model, greedy mode), `baselines` (chronological, human replay), `simulate` (runs, what-if), `metrics`, `viz`, `export` |
