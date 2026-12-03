@@ -275,6 +275,9 @@ differs from greedy in exactly the 3 restructure steps.
   is revisited often.
 - *Moves are counted by slot.* When a parent moves, its whole subtree changes slot and counts as
   moved, even though the children keep their parent prompt.
+- *Problem size.* The pip license (2,000 variables and constraints) caps the session at 32 prompts
+  with our template. Six roots would allow only 20 prompts and a fourth level (120 slots) only 11,
+  so longer sessions and deeper trees were not tested; the academic license would lift this.
 - *Missing terms.*
   - Sibling and same-topic coherence: only parent–child pairs are scored. A sparse QAP term would
     add about 340 variables and exceed the pip license.
