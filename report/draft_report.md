@@ -132,8 +132,12 @@ together" (`s_ij d_kl x_ik x_jl`, W8-1), restricted to parent–child pairs and 
 - *Judge.* Fits are judge scores 1–5, rescaled to `(score − 1)/4`. The reported results use an
   **oracle judge** built from the group's ideal tree: 5 for the ideal parent, 4 for an ideal
   ancestor, 3 for the same tree, 1 otherwise; for roots, 5 for an ideal root, 2 otherwise.
-- *LLM judge.* An LLM judge would replace the oracle without changing the IP (W8 permits LLM
-  estimates of human judgment). *(TODO: if used, cite model name and version.)*
+- *Why an oracle.* Its scores are correct by construction, so every wrong parent comes from the
+  method or its weights, not from a judging error. It also gives the ground truth for parent
+  accuracy and needs no model calls, so the results are reproducible.
+- *LLM judge in production.* A real student's session has no ideal tree, so the prototype would
+  send each new prompt once to an LLM that returns the same 1–5 scores; the IP stays unchanged (W8
+  permits LLM estimates of human judgment).
 
 **(2) Navigation time.** This is the course's average selection time `T = Σ_i p_i t_i` (W8-1),
 scaled by the number of visits:
